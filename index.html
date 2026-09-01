@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantin Guest Guide</title>
+<meta name="theme-color" content="#050505">
+<style>
+:root{
+  --bg:#050505;
+  --bg2:#0d0d0d;
+  --card:#121212;
+  --gold:#d4af37;
+  --gold2:#f2da7c;
+  --text:#f6f4ee;
+  --muted:#aaa79f;
+  --line:rgba(212,175,55,.22);
+  --radius:24px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(212,175,55,.08), transparent 28%),
+    linear-gradient(180deg,#050505 0%,#090909 100%);
+  color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+a{text-decoration:none;color:inherit}
+button{font:inherit}
+.wrap{width:min(1080px,calc(100% - 28px));margin:auto}
+.top{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(18px);
+  background:rgba(5,5,5,.82);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.topin{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.logo{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);
+  display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:24px;
+  box-shadow:0 0 30px rgba(212,175,55,.08);
+}
+.langs{display:flex;gap:5px;background:#0c0c0c;border:1px solid rgba(255,255,255,.08);padding:4px;border-radius:999px}
+.langs button{
+  border:0;background:transparent;color:#96938c;border-radius:999px;
+  padding:7px 9px;font-size:11px;font-weight:800;cursor:pointer
+}
+.langs button.active{background:var(--gold);color:#080808}
+.hero{
+  min-height:86svh;display:grid;align-items:end;position:relative;overflow:hidden;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.hero:before{
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(180deg,rgba(5,5,5,.18),rgba(5,5,5,.92)),
+    radial-gradient(circle at 75% 30%, rgba(212,175,55,.18), transparent 25%),
+    linear-gradient(125deg,#101010,#050505 65%);
+}
+.hero:after{
+  content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(212,175,55,.16);
+  border-radius:50%;right:-160px;top:90px;box-shadow:0 0 130px rgba(212,175,55,.05)
+}
+.hero-content{position:relative;z-index:2;padding:110px 0 70px;max-width:760px}
+.kicker{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0 0 14px;line-height:1.02}
+h1{font-size:clamp(56px,10vw,112px);font-weight:500;letter-spacing:-.03em}
+h2{font-size:clamp(38px,6vw,64px);font-weight:500}
+h3{font-size:27px;font-weight:500}
+.lead{font-size:clamp(17px,2vw,21px);color:#d2d0c9;max-width:650px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:49px;padding:0 20px;border-radius:999px;border:1px solid transparent;
+  font-size:13px;font-weight:800;cursor:pointer;transition:.2s ease
+}
+.btn.gold{background:var(--gold);color:#080808}
+.btn.gold:hover{background:var(--gold2);transform:translateY(-1px)}
+.btn.ghost{border-color:rgba(212,175,55,.5);color:var(--text);background:rgba(0,0,0,.18)}
+.section{padding:78px 0}
+.section.dark{background:#090909}
+.heading{max-width:680px;margin-bottom:28px}
+.heading p{color:var(--muted);margin:0}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tile{
+  min-height:156px;border-radius:22px;padding:22px;
+  background:linear-gradient(180deg,#151515,#101010);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 20px 50px rgba(0,0,0,.22);
+  display:flex;flex-direction:column;justify-content:flex-end;
+  transition:.2s ease
+}
+.tile:hover{transform:translateY(-3px);border-color:var(--line)}
+.ico{color:var(--gold);font-weight:800;font-size:22px;margin-bottom:auto}
+.tile strong{font-size:16px}
+.tile small{color:var(--muted);margin-top:4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.card{
+  border-radius:var(--radius);
+  background:linear-gradient(180deg,#151515,#0f0f0f);
+  border:1px solid rgba(255,255,255,.07);
+  box-shadow:0 28px 70px rgba(0,0,0,.28);
+  overflow:hidden;
+}
+.card.pad{padding:26px}
+.wifi-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.wifi-row span{color:var(--muted);font-size:13px}
+.wifi-row strong{color:var(--gold2);text-align:right}
+.full{width:100%;margin-top:18px}
+.placeholder{
+  min-height:360px;display:grid;place-items:center;text-align:center;padding:30px;
+  background:
+    radial-gradient(circle at 50% 25%,rgba(212,175,55,.11),transparent 30%),
+    linear-gradient(145deg,#111,#0c0c0c);
+  color:#8d8a83
+}
+.placeholder .big{font-size:42px;color:var(--gold);display:block;margin-bottom:12px}
+.placeholder code{color:#6f6c66;font-size:11px}
+.steps{margin:20px 0 0;padding-left:22px}
+.steps li{padding:9px 0 9px 7px;color:#e2e0da}
+.steps li::marker{color:var(--gold);font-weight:800}
+.note{
+  margin-top:20px;padding:14px 15px;border-left:2px solid var(--gold);
+  background:rgba(212,175,55,.06);border-radius:0 10px 10px 0;color:#c8c4b8
+}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.smallcard{
+  padding:22px;border-radius:20px;background:#111;border:1px solid rgba(255,255,255,.07)
+}
+.smallcard .tag{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.15em}
+.smallcard p{color:var(--muted);margin-bottom:0}
+.transfer{
+  background:
+    radial-gradient(circle at 90% 15%,rgba(212,175,55,.15),transparent 25%),
+    linear-gradient(135deg,#101010,#050505);
+}
+.transfer-box{display:flex;justify-content:space-between;align-items:center;gap:30px}
+.checks{display:grid;gap:10px}
+.check{
+  display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:16px;background:#111;border:1px solid rgba(255,255,255,.06)
+}
+.check input{width:18px;height:18px;accent-color:var(--gold)}
+.emergency{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.emergency div{padding:18px;border-radius:18px;background:#111;border:1px solid rgba(255,255,255,.07)}
+.emergency strong{display:block;color:var(--gold);font-size:24px}
+.emergency small{color:var(--muted)}
+footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;font-size:12px}
+.foot{display:flex;justify-content:space-between;gap:18px}
+.fade{opacity:0;transform:translateY(12px);transition:.55s ease}
+.fade.show{opacity:1;transform:none}
+@media(max-width:780px){
+  .brand span:last-child{display:none}
+  .section{padding:62px 0}
+  .grid6,.cards3{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr}
+  .transfer-box{align-items:flex-start;flex-direction:column}
+  .emergency{grid-template-columns:1fr 1fr}
+  .placeholder{min-height:260px}
+}
+@media(max-width:520px){
+  .wrap{width:min(100% - 20px,1080px)}
+  .topin{min-height:62px}
+  .langs button{padding:6px 7px}
+  .hero{min-height:78svh}
+  .hero-content{padding:90px 0 48px}
+  h1{font-size:58px}
+  h2{font-size:42px}
+  .grid6,.cards3{grid-template-columns:1fr}
+  .tile{min-height:125px}
+  .actions{flex-direction:column}
+  .actions .btn{width:100%}
+  .foot{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important}
+  .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap topin">
+    <a class="brand" href="#home">
+      <span class="logo">P</span><span>Pantin Guest Guide</span>
+    </a>
+    <div class="langs">
+      <button class="active" data-lang="fr">FR</button>
+      <button data-lang="en">EN</button>
+      <button data-lang="pt">PT</button>
+      <button data-lang="es">ES</button>
+    </div>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="wrap hero-content fade">
+    <div class="kicker" >BIENVENUE</div>
+    <h1 >Bienvenue chez vous</h1>
+    <p class="lead" >Je vous souhaite un excellent séjour. Retrouvez ici tout ce dont vous avez besoin pour profiter de l’appartement, du quartier et de Paris.</p>
+    
+  </div>
+</section>
+<section id="essentials" class="section">
+  <div class="wrap">
+    <div class="heading fade">
+      <div class="kicker">L’ESSENTIEL</div>
+      <h2>Les informations utiles, immédiatement</h2>
+      <p style="color:var(--muted)">Le reste du guide est organisé pour vous permettre de trouver rapidement ce dont vous avez besoin.</p>
+    </div>
+    <div class="grid6">
+      <a class="tile fade" href="#wifi"><span class="ico">⌁</span><strong>Wi‑Fi</strong><small>Connexion</small></a>
+      <a class="tile fade" href="#metro"><span class="ico">M</span><strong>Métro</strong><small>Hoche · ligne 5</small></a>
+      <a class="tile fade" href="#nearby"><span class="ico">⌖</span><strong>À proximité</strong><small>Commerces & quartier</small></a>
+      <a class="tile fade" href="#nearby"><span class="ico">P</span><strong>Parking</strong><small>Stationnement</small></a>
+      <a class="tile fade" href="#transfer"><span class="ico">✦</span><strong>Transfert</strong><small>Aéroport & gare</small></a>
+      <a class="tile fade" href="#help"><span class="ico">☎</span><strong>Contact</strong><small>Besoin d’aide ?</small></a>
+    </div>
+  </div>
+</section>
+<section id="wifi" class="section dark">
+  <div class="wrap split">
+    <div class="fade">
+      <div class="kicker">WI-FI</div>
+      <h2 data-i18n="wifi_title">Connectez-vous en quelques secondes</h2>
+      <p style="color:var(--muted)" data-i18n="wifi_text">Le Wi-Fi haut débit est disponible dans tout l'appartement.</p>
+    </div>
+    <div class="card pad fade">
+      <div class="wifi-row"><span data-i18n="network">Réseau</span><strong>Freebox-pantin</strong></div>
+      <div class="wifi-row"><span data-i18n="password">Mot de passe</span><strong>welcomepantin</strong></div>
+      <button class="btn gold full" id="copyWifi" data-i18n="copy">Copier le mot de passe</button>
+      <div id="copyStatus" style="font-size:12px;color:var(--gold);margin-top:10px;min-height:18px"></div>
+    </div>
+  </div>
+</section><section id="nearby" class="section">
+  <div class="wrap">
+    <div class="heading fade">
+      <div class="kicker" data-i18n="near">À PROXIMITÉ</div>
+      <h2 data-i18n="near_title">Les essentiels du quartier</h2>
+    </div>
+    <div class="cards3">
+      <div class="smallcard fade"><div class="tag">1 MIN</div><h3>Leclerc</h3><p data-i18n="leclerc">Centre commercial et supermarché à proximité immédiate.</p></div>
+      <div class="smallcard fade"><div class="tag">☕</div><h3 data-i18n="food">Restaurants & boulangeries</h3><p data-i18n="food_text">Nous ajouterons ici une sélection de bonnes adresses recommandées.</p></div>
+      <div class="smallcard fade"><div class="tag">P</div><h3 data-i18n="parking">Parking couvert</h3><p data-i18n="parking_text">Une recommandation de parking couvert sera ajoutée ici.</p></div>
+    </div>
+  </div>
+</section><section id="metro" class="section dark">
+  <div class="wrap">
+    <div class="heading fade">
+      <div class="kicker" data-i18n="move">SE DÉPLACER</div>
+      <h2 data-i18n="metro_title">Paris à quelques minutes</h2>
+      <p data-i18n="metro_text">La station Hoche (ligne 5) se trouve à environ 3 minutes à pied.</p>
+    </div>
+    <div class="cards3">
+      <div class="smallcard fade"><div class="tag">M5</div><h3>Hoche</h3><p data-i18n="hoche_text">Station la plus proche, à environ 3 minutes à pied.</p></div>
+      <div class="smallcard fade"><div class="tag">≈ 20 MIN</div><h3 data-i18n="central">Cœur de Paris</h3><p data-i18n="central_text">Accès facile aux principaux quartiers touristiques.</p></div>
+      <div class="smallcard fade"><div class="tag">✦</div><h3>Canal de l'Ourcq</h3><p data-i18n="canal_text">Une promenade agréable au bord de l'eau, au bout de la rue.</p></div>
+    </div>
+    <div style="margin-top:28px">
+      <a class="btn gold" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Metro+Hoche+Pantin" data-i18n="maps">Ouvrir Google Maps</a>
+    </div>
+  </div>
+</section>
+<section id="apartment-tools" class="section dark">
+  <div class="wrap">
+    <div class="heading fade">
+      <div class="kicker">DANS L’APPARTEMENT</div>
+      <h2>Besoin d’un mode d’emploi ?</h2>
+      <p>Ces informations restent disponibles ici lorsque vous en avez besoin, sans encombrer l’accueil du guide.</p>
+    </div>
+    <div class="cards3">
+      <a class="smallcard fade" href="#lock"><div class="tag">⌕</div><h3>Serrure connectée</h3><p>Accès au logement et utilisation du clavier.</p></a>
+      <a class="smallcard fade" href="#sofa"><div class="tag">▱</div><h3>Canapé-lit</h3><p>Comment le déplier et le remettre en place.</p></a>
+      <a class="smallcard fade" href="#washer"><div class="tag">◉</div><h3>Lave-linge séchant</h3><p>Mode d’emploi et programme conseillé.</p></a>
+    </div>
+  </div>
+</section>
+<section id="lock" class="section">
+  <div class="wrap split">
+    <div class="card placeholder fade"><div><span class="big">⌕</span><p data-i18n="lock_photo">Photo de la serrure à ajouter</p><code>assets/images/serrure.jpg</code></div></div>
+    <div class="fade">
+      <div class="kicker" data-i18n="access">ACCÈS AU LOGEMENT</div>
+      <h2 data-i18n="lock_title">Serrure connectée</h2>
+      <ol class="steps">
+        <li data-i18n="lock1">Saisissez le code reçu avant votre arrivée.</li>
+        <li data-i18n="lock2">Validez le code sur le clavier.</li>
+        <li data-i18n="lock3">Attendez le déverrouillage puis ouvrez la porte.</li>
+      </ol>
+      <div class="note" data-i18n="lock_note">Votre code personnel vous sera transmis avant le check-in.</div>
+    </div>
+  </div>
+</section><section id="sofa" class="section dark">
+  <div class="wrap split">
+    <div class="fade">
+      <div class="kicker" data-i18n="sleep">COUCHAGE</div>
+      <h2 data-i18n="sofa_title">Déplier le canapé-lit</h2>
+      <ol class="steps">
+        <li data-i18n="sofa1">Retirez les coussins du dossier et de l'assise.</li>
+        <li data-i18n="sofa2">Saisissez le mécanisme et tirez doucement vers vous.</li>
+        <li data-i18n="sofa3">Déployez complètement le couchage.</li>
+        <li data-i18n="sofa4">Vérifiez qu'il est bien stable avant utilisation.</li>
+      </ol>
+      <div class="note" data-i18n="sofa_note">Nous remplacerons ces instructions par le tutoriel exact dès que la photo ou vidéo du mécanisme sera ajoutée.</div>
+    </div>
+    <div class="card placeholder fade"><div><span class="big">▱</span><p data-i18n="sofa_photo">Photo ou vidéo du canapé-lit à ajouter</p><code>assets/images/canape-lit.jpg</code></div></div>
+  </div>
+</section><section id="washer" class="section">
+  <div class="wrap split">
+    <div class="card placeholder fade"><div><span class="big">◉</span><p data-i18n="washer_photo">Photo du lave-linge séchant à ajouter</p><code>assets/images/lave-linge.jpg</code></div></div>
+    <div class="fade">
+      <div class="kicker" data-i18n="laundry">LINGE</div>
+      <h2 data-i18n="washer_title">Lave-linge séchant</h2>
+      <ol class="steps">
+        <li data-i18n="wash1">Placez le linge dans le tambour sans le surcharger.</li>
+        <li data-i18n="wash2">Ajoutez la lessive dans le compartiment prévu.</li>
+        <li data-i18n="wash3">Choisissez le programme souhaité puis lancez le cycle.</li>
+        <li data-i18n="wash4">Pour le séchage, utilisez la fonction dédiée et respectez la charge maximale.</li>
+      </ol>
+      <div class="note" data-i18n="wash_note">Le programme conseillé sera ajouté dès que le modèle exact de la machine sera intégré.</div>
+    </div>
+  </div>
+</section><section id="transfer" class="section transfer">
+  <div class="wrap transfer-box fade">
+    <div style="max-width:700px">
+      <div class="kicker" data-i18n="service">SERVICE SUR DEMANDE</div>
+      <h2 data-i18n="transfer_title">Transfert privé</h2>
+      <p style="color:#c5c1b7" data-i18n="transfer_text">Un transfert privé depuis ou vers les aéroports et principales gares parisiennes peut être organisé sur réservation et sous réserve de disponibilité, à bord d'une berline premium 100 % électrique.</p>
+    </div>
+    <a class="btn gold" href="#help" data-i18n="transfer_btn">Demander un transfert</a>
+  </div>
+</section><section id="checkout" class="section dark">
+  <div class="wrap">
+    <div class="heading fade">
+      <div class="kicker" data-i18n="before">AVANT DE PARTIR</div>
+      <h2 data-i18n="checkout_title">Une dernière vérification</h2>
+    </div>
+    <div class="checks fade">
+      <label class="check"><input type="checkbox"><span data-i18n="c1">Fermer les fenêtres.</span></label>
+      <label class="check"><input type="checkbox"><span data-i18n="c2">Éteindre les lumières.</span></label>
+      <label class="check"><input type="checkbox"><span data-i18n="c3">Vérifier que vous n'avez rien oublié.</span></label>
+      <label class="check"><input type="checkbox"><span data-i18n="c4">Respecter l'heure de départ indiquée dans votre réservation.</span></label>
+    </div>
+  </div>
+</section><section id="help" class="section">
+  <div class="wrap">
+    <div class="heading fade">
+      <div class="kicker" data-i18n="help_kicker">BESOIN D'AIDE ?</div>
+      <h2 data-i18n="help_title">Je reste disponible</h2>
+      <p data-i18n="help_text">En cas de question pendant votre séjour, contactez-moi directement via Airbnb, téléphone ou SMS.</p>
+    </div>
+    <div class="emergency fade">
+      <div><strong>112</strong><small data-i18n="emergency">Urgences européennes</small></div>
+      <div><strong>15</strong><small>SAMU</small></div>
+      <div><strong>17</strong><small data-i18n="police">Police</small></div>
+      <div><strong>18</strong><small data-i18n="fire">Pompiers</small></div>
+    </div>
+  </div>
+</section><footer>
+  <div class="wrap foot"><span>Pantin Guest Guide</span><span>Paris • France</span></div>
+</footer>
+
+<script>
+const T={
+fr:{
+hero_kicker:"VOTRE GUIDE DE SÉJOUR",hero_title:"Bienvenue à Pantin",hero_text:"Toutes les informations utiles pour profiter pleinement de votre appartement et de votre séjour à Paris.",start:"Commencer",help_btn:"Besoin d'aide ?",
+ess_kicker:"L'ESSENTIEL",ess_title:"Tout à portée de main",wifi_small:"Connexion instantanée",lock_short:"Serrure",lock_small:"Accès autonome",sofa_short:"Canapé-lit",sofa_small:"Mode d'emploi",washer_short:"Lave-linge",washer_small:"Lavage & séchage",metro_short:"Métro",checkout_short:"Départ",checkout_small:"Checklist simple",
+wifi_title:"Connectez-vous en quelques secondes",wifi_text:"Le Wi-Fi haut débit est disponible dans tout l'appartement.",network:"Réseau",password:"Mot de passe",copy:"Copier le mot de passe",
+lock_photo:"Photo de la serrure à ajouter",access:"ACCÈS AU LOGEMENT",lock_title:"Serrure connectée",lock1:"Saisissez le code reçu avant votre arrivée.",lock2:"Validez le code sur le clavier.",lock3:"Attendez le déverrouillage puis ouvrez la porte.",lock_note:"Votre code personnel vous sera transmis avant le check-in.",
+sleep:"COUCHAGE",sofa_title:"Déplier le canapé-lit",sofa1:"Retirez les coussins du dossier et de l'assise.",sofa2:"Saisissez le mécanisme et tirez doucement vers vous.",sofa3:"Déployez complètement le couchage.",sofa4:"Vérifiez qu'il est bien stable avant utilisation.",sofa_note:"Nous remplacerons ces instructions par le tutoriel exact dès que la photo ou vidéo du mécanisme sera ajoutée.",sofa_photo:"Photo ou vidéo du canapé-lit à ajouter",
+washer_photo:"Photo du lave-linge séchant à ajouter",laundry:"LINGE",washer_title:"Lave-linge séchant",wash1:"Placez le linge dans le tambour sans le surcharger.",wash2:"Ajoutez la lessive dans le compartiment prévu.",wash3:"Choisissez le programme souhaité puis lancez le cycle.",wash4:"Pour le séchage, utilisez la fonction dédiée et respectez la charge maximale.",wash_note:"Le programme conseillé sera ajouté dès que le modèle exact de la machine sera intégré.",
+move:"SE DÉPLACER",metro_title:"Paris à quelques minutes",metro_text:"La station Hoche (ligne 5) se trouve à environ 3 minutes à pied.",hoche_text:"Station la plus proche, à environ 3 minutes à pied.",central:"Cœur de Paris",central_text:"Accès facile aux principaux quartiers touristiques.",canal_text:"Une promenade agréable au bord de l'eau, au bout de la rue.",maps:"Ouvrir Google Maps",
+near:"À PROXIMITÉ",near_title:"Les essentiels du quartier",leclerc:"Centre commercial et supermarché à proximité immédiate.",food:"Restaurants & boulangeries",food_text:"Nous ajouterons ici une sélection de bonnes adresses recommandées.",parking:"Parking couvert",parking_text:"Une recommandation de parking couvert sera ajoutée ici.",
+service:"SERVICE SUR DEMANDE",transfer_title:"Transfert privé",transfer_text:"Un transfert privé depuis ou vers les aéroports et principales gares parisiennes peut être organisé sur réservation et sous réserve de disponibilité, à bord d'une berline premium 100 % électrique.",transfer_btn:"Demander un transfert",
+before:"AVANT DE PARTIR",checkout_title:"Une dernière vérification",c1:"Fermer les fenêtres.",c2:"Éteindre les lumières.",c3:"Vérifier que vous n'avez rien oublié.",c4:"Respecter l'heure de départ indiquée dans votre réservation.",
+help_kicker:"BESOIN D'AIDE ?",help_title:"Je reste disponible",help_text:"En cas de question pendant votre séjour, contactez-moi directement via Airbnb, téléphone ou SMS.",emergency:"Urgences européennes",police:"Police",fire:"Pompiers"
+},
+en:{hero_kicker:"YOUR STAY GUIDE",hero_title:"Welcome to Pantin",hero_text:"Everything you need to enjoy your apartment and your stay in Paris.",start:"Get started",help_btn:"Need help?",ess_kicker:"ESSENTIALS",ess_title:"Everything at your fingertips",wifi_small:"Instant connection",lock_short:"Smart lock",lock_small:"Self check-in",sofa_short:"Sofa bed",sofa_small:"How to use it",washer_short:"Washer-dryer",washer_small:"Wash & dry",metro_short:"Metro",checkout_short:"Check-out",checkout_small:"Simple checklist",wifi_title:"Connect in seconds",wifi_text:"High-speed Wi-Fi is available throughout the apartment.",network:"Network",password:"Password",copy:"Copy password",lock_photo:"Smart lock photo to add",access:"APARTMENT ACCESS",lock_title:"Smart lock",lock1:"Enter the code sent before your arrival.",lock2:"Confirm the code on the keypad.",lock3:"Wait for the door to unlock, then open it.",lock_note:"Your personal access code will be sent before check-in.",sleep:"SLEEPING",sofa_title:"Opening the sofa bed",sofa1:"Remove the back and seat cushions.",sofa2:"Hold the mechanism and gently pull it toward you.",sofa3:"Fully extend the bed.",sofa4:"Make sure it is stable before use.",sofa_note:"These instructions will be replaced with the exact tutorial once a photo or video is added.",sofa_photo:"Sofa bed photo or video to add",washer_photo:"Washer-dryer photo to add",laundry:"LAUNDRY",washer_title:"Washer-dryer",wash1:"Place laundry in the drum without overloading it.",wash2:"Add detergent to the correct compartment.",wash3:"Choose the desired program and start the cycle.",wash4:"For drying, use the dedicated function and respect the maximum load.",wash_note:"The recommended program will be added once the exact machine model is included.",move:"GETTING AROUND",metro_title:"Paris just minutes away",metro_text:"Hoche Metro Station (Line 5) is about a 3-minute walk away.",hoche_text:"Closest station, about a 3-minute walk.",central:"Central Paris",central_text:"Easy access to the main tourist areas.",canal_text:"A pleasant walk along the water is available at the end of the street.",maps:"Open Google Maps",near:"NEARBY",near_title:"Neighborhood essentials",leclerc:"Shopping center and supermarket just steps away.",food:"Restaurants & bakeries",food_text:"A curated selection of recommended places will be added here.",parking:"Covered parking",parking_text:"A recommended covered parking option will be added here.",service:"ON REQUEST",transfer_title:"Private transfer",transfer_text:"A private transfer to or from Paris airports and major train stations can be arranged on request and subject to availability, in a premium 100% electric sedan.",transfer_btn:"Request a transfer",before:"BEFORE YOU LEAVE",checkout_title:"One final check",c1:"Close the windows.",c2:"Turn off the lights.",c3:"Make sure you haven't left anything behind.",c4:"Please respect the check-out time shown in your booking.",help_kicker:"NEED HELP?",help_title:"I'm available",help_text:"If you need anything during your stay, contact me directly via Airbnb, phone, or text message.",emergency:"European emergency number",police:"Police",fire:"Fire brigade"},
+pt:{hero_kicker:"GUIA DA SUA ESTADIA",hero_title:"Bem-vindo a Pantin",hero_text:"Todas as informações úteis para aproveitar o apartamento e a sua estadia em Paris.",start:"Começar",help_btn:"Precisa de ajuda?",ess_kicker:"O ESSENCIAL",ess_title:"Tudo ao seu alcance",wifi_small:"Conexão imediata",lock_short:"Fechadura",lock_small:"Check-in autônomo",sofa_short:"Sofá-cama",sofa_small:"Como utilizar",washer_short:"Lava e seca",washer_small:"Lavagem e secagem",metro_short:"Metrô",checkout_short:"Check-out",checkout_small:"Checklist simples",wifi_title:"Conecte-se em segundos",wifi_text:"Wi-Fi de alta velocidade disponível em todo o apartamento.",network:"Rede",password:"Senha",copy:"Copiar senha",lock_photo:"Foto da fechadura a adicionar",access:"ACESSO AO APARTAMENTO",lock_title:"Fechadura inteligente",lock1:"Digite o código enviado antes da chegada.",lock2:"Confirme o código no teclado.",lock3:"Aguarde o desbloqueio e abra a porta.",lock_note:"Seu código pessoal será enviado antes do check-in.",sleep:"DORMIR",sofa_title:"Abrir o sofá-cama",sofa1:"Retire as almofadas do encosto e do assento.",sofa2:"Segure o mecanismo e puxe suavemente em sua direção.",sofa3:"Abra completamente a cama.",sofa4:"Verifique se está estável antes de usar.",sofa_note:"Estas instruções serão substituídas pelo tutorial exato quando uma foto ou vídeo for adicionado.",sofa_photo:"Foto ou vídeo do sofá-cama a adicionar",washer_photo:"Foto da lava e seca a adicionar",laundry:"LAVANDERIA",washer_title:"Lava e seca",wash1:"Coloque a roupa no tambor sem sobrecarregar.",wash2:"Adicione detergente no compartimento correto.",wash3:"Escolha o programa desejado e inicie o ciclo.",wash4:"Para secar, utilize a função específica e respeite a carga máxima.",wash_note:"O programa recomendado será adicionado quando o modelo exato da máquina for incluído.",move:"TRANSPORTE",metro_title:"Paris a poucos minutos",metro_text:"A estação Hoche (linha 5) fica a cerca de 3 minutos a pé.",hoche_text:"Estação mais próxima, a cerca de 3 minutos a pé.",central:"Centro de Paris",central_text:"Acesso fácil às principais zonas turísticas.",canal_text:"Um agradável passeio junto à água fica no fim da rua.",maps:"Abrir Google Maps",near:"POR PERTO",near_title:"Essenciais do bairro",leclerc:"Centro comercial e supermercado a poucos passos.",food:"Restaurantes e padarias",food_text:"Uma seleção de boas recomendações será adicionada aqui.",parking:"Estacionamento coberto",parking_text:"Uma opção recomendada de estacionamento coberto será adicionada aqui.",service:"SERVIÇO SOB PEDIDO",transfer_title:"Transfer privado",transfer_text:"Um transfer privado de ou para os aeroportos e principais estações de Paris pode ser organizado mediante reserva e disponibilidade, em um sedã premium 100% elétrico.",transfer_btn:"Solicitar transfer",before:"ANTES DE SAIR",checkout_title:"Uma última verificação",c1:"Fechar as janelas.",c2:"Apagar as luzes.",c3:"Verificar se não esqueceu nada.",c4:"Respeitar o horário de check-out indicado na reserva.",help_kicker:"PRECISA DE AJUDA?",help_title:"Estou disponível",help_text:"Se precisar de algo durante a estadia, entre em contato comigo diretamente pelo Airbnb, telefone ou SMS.",emergency:"Emergências europeias",police:"Polícia",fire:"Bombeiros"},
+es:{hero_kicker:"GUÍA DE SU ESTANCIA",hero_title:"Bienvenido a Pantin",hero_text:"Toda la información útil para disfrutar del apartamento y de su estancia en París.",start:"Empezar",help_btn:"¿Necesita ayuda?",ess_kicker:"LO ESENCIAL",ess_title:"Todo al alcance de la mano",wifi_small:"Conexión instantánea",lock_short:"Cerradura",lock_small:"Entrada autónoma",sofa_short:"Sofá cama",sofa_small:"Cómo utilizarlo",washer_short:"Lavadora-secadora",washer_small:"Lavado y secado",metro_short:"Metro",checkout_short:"Salida",checkout_small:"Checklist sencilla",wifi_title:"Conéctese en segundos",wifi_text:"Wi-Fi de alta velocidad disponible en todo el apartamento.",network:"Red",password:"Contraseña",copy:"Copiar contraseña",lock_photo:"Foto de la cerradura por añadir",access:"ACCESO AL ALOJAMIENTO",lock_title:"Cerradura inteligente",lock1:"Introduzca el código enviado antes de su llegada.",lock2:"Confirme el código en el teclado.",lock3:"Espere a que se desbloquee y abra la puerta.",lock_note:"Su código personal será enviado antes del check-in.",sleep:"DESCANSO",sofa_title:"Abrir el sofá cama",sofa1:"Retire los cojines del respaldo y del asiento.",sofa2:"Sujete el mecanismo y tire suavemente hacia usted.",sofa3:"Despliegue completamente la cama.",sofa4:"Compruebe que esté estable antes de usarla.",sofa_note:"Estas instrucciones se sustituirán por el tutorial exacto cuando se añada una foto o vídeo.",sofa_photo:"Foto o vídeo del sofá cama por añadir",washer_photo:"Foto de la lavadora-secadora por añadir",laundry:"LAVANDERÍA",washer_title:"Lavadora-secadora",wash1:"Coloque la ropa en el tambor sin sobrecargarlo.",wash2:"Añada detergente en el compartimento adecuado.",wash3:"Seleccione el programa deseado e inicie el ciclo.",wash4:"Para secar, utilice la función específica y respete la carga máxima.",wash_note:"El programa recomendado se añadirá cuando se confirme el modelo exacto.",move:"CÓMO MOVERSE",metro_title:"París a pocos minutos",metro_text:"La estación Hoche (línea 5) está a unos 3 minutos a pie.",hoche_text:"Estación más cercana, a unos 3 minutos a pie.",central:"Centro de París",central_text:"Acceso fácil a las principales zonas turísticas.",canal_text:"Un agradable paseo junto al agua se encuentra al final de la calle.",maps:"Abrir Google Maps",near:"CERCA",near_title:"Lo esencial del barrio",leclerc:"Centro comercial y supermercado a pocos pasos.",food:"Restaurantes y panaderías",food_text:"Aquí añadiremos una selección de lugares recomendados.",parking:"Aparcamiento cubierto",parking_text:"Aquí añadiremos una opción recomendada de aparcamiento cubierto.",service:"SERVICIO BAJO PETICIÓN",transfer_title:"Traslado privado",transfer_text:"Se puede organizar un traslado privado desde o hacia los aeropuertos y principales estaciones de París, previa reserva y según disponibilidad, en una berlina premium 100 % eléctrica.",transfer_btn:"Solicitar traslado",before:"ANTES DE SALIR",checkout_title:"Una última comprobación",c1:"Cerrar las ventanas.",c2:"Apagar las luces.",c3:"Comprobar que no ha olvidado nada.",c4:"Respetar la hora de salida indicada en la reserva.",help_kicker:"¿NECESITA AYUDA?",help_title:"Estoy disponible",help_text:"Si necesita algo durante su estancia, puede contactarme directamente por Airbnb, teléfono o SMS.",emergency:"Emergencias europeas",police:"Policía",fire:"Bomberos"}
+};
+function setLang(lang){
+ const d=T[lang]||T.fr;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
+ document.documentElement.lang=lang;
+ localStorage.setItem("guideLang",lang);
+ document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+setLang(localStorage.getItem("guideLang")||"fr");
+
+document.getElementById("copyWifi").onclick=async()=>{
+ try{await navigator.clipboard.writeText("welcomepantin");
+ const msg={fr:"Mot de passe copié ✓",en:"Password copied ✓",pt:"Senha copiada ✓",es:"Contraseña copiada ✓"};
+ document.getElementById("copyStatus").textContent=msg[document.documentElement.lang]||msg.fr;
+ setTimeout(()=>document.getElementById("copyStatus").textContent="",2200)
+ }catch(e){document.getElementById("copyStatus").textContent="welcomepantin";}
+};
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll(".fade").forEach(x=>io.observe(x));
+</script>
+</body>
+</html>
