@@ -20,7 +20,7 @@
       launch: "Fazer uma pergunta", title: "Assistente da estadia", close: "Fechar o chat", send: "Enviar",
       label: "A sua pergunta", welcome: "Olá! Posso ajudar com o Wi-Fi, os equipamentos, o metro ou o check-out.",
       fallback: "Não encontrei uma resposta segura no guia. Para questões sobre a sua reserva, envie uma mensagem ao anfitrião pelo Airbnb.",
-      source: "Ver no guia", contact: "Como contacto o anfitrião?", wifi: "Qual é a senha do Wi-Fi?",
+      source: "Ver no guia", contact: "Como contacto o anfitrião?", wifi: "Qual é a palavra-passe do Wi-Fi?",
       checkin: "A que horas posso entrar?", checkout: "A que horas devo sair?",
       emergency: "Em caso de emergência imediata, ligue 112."
     },
@@ -174,6 +174,7 @@
   function addMessage(text, isQuestion, href, linkLabel) {
     const message = document.createElement("p");
     message.className = "guest-chat-message";
+    if (!isQuestion) message.lang = language();
     message.classList.toggle("is-question", isQuestion);
     message.textContent = text;
     if (href) {
@@ -212,8 +213,11 @@
       button.addEventListener("click", () => ask(strings[topic], topic));
       topics.append(button);
     }
-    if (log.childElementCount <= 1) {
-      log.replaceChildren();
+    const greeting = log.firstElementChild;
+    if (greeting) {
+      greeting.lang = lang;
+      greeting.textContent = strings.welcome;
+    } else {
       addMessage(strings.welcome, false);
     }
   }

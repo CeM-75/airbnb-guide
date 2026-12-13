@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pantin Guest Guide</title>
+<title data-i18n="guide_name">Guide d’accueil de Pantin</title>
 <meta name="theme-color" content="#050505">
 <style>
 :root{
@@ -249,23 +249,23 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
 
 <header class="top">
   <div class="wrap topin">
-    <a class="brand" href="#home">
-      <span class="logo">P</span><span>Pantin Guest Guide</span>
+    <a class="brand" href="#home" aria-label="Guide d’accueil de Pantin">
+      <span class="logo" aria-hidden="true">P</span><span data-i18n="guide_name">Guide d’accueil de Pantin</span>
     </a>
-    <div class="langs">
-      <button class="active" data-lang="fr">FR</button>
-      <button data-lang="en">EN</button>
-      <button data-lang="pt">PT</button>
-      <button data-lang="es">ES</button>
+    <div class="langs" role="group" aria-label="Langue du guide">
+      <button type="button" class="active" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      <button type="button" data-lang="pt" lang="pt" aria-label="Português" aria-pressed="false">PT</button>
+      <button type="button" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
     </div>
   </div>
 </header>
 
 <section id="home" class="hero">
   <div class="wrap hero-content fade">
-    <div class="kicker" >BIENVENUE</div>
-    <h1 >Bienvenue chez vous</h1>
-    <p class="lead" >Je vous souhaite un excellent séjour. Retrouvez ici tout ce dont vous avez besoin pour profiter de l’appartement, du quartier et de Paris.</p>
+    <div class="kicker" data-i18n="hero_kicker">BIENVENUE</div>
+    <h1 data-i18n="hero_title">Bienvenue chez vous</h1>
+    <p class="lead" data-i18n="hero_text">Je vous souhaite un excellent séjour. Retrouvez ici tout ce dont vous avez besoin pour profiter de l’appartement, du quartier et de Paris.</p>
     <div class="actions">
       <a class="btn gold" href="#essentials" data-i18n="open_guide">Accéder au guide</a>
       <a class="btn ghost" href="#recommendations" data-i18n="recommendations_link">Recommandations</a>
@@ -276,17 +276,17 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
 <section id="essentials" class="section">
   <div class="wrap">
     <div class="heading fade">
-      <div class="kicker">L’ESSENTIEL</div>
-      <h2>Les informations utiles, immédiatement</h2>
-      <p style="color:var(--muted)">Le reste du guide est organisé pour vous permettre de trouver rapidement ce dont vous avez besoin.</p>
+      <div class="kicker" data-i18n="ess_kicker">L’ESSENTIEL</div>
+      <h2 data-i18n="ess_title">Les informations utiles, immédiatement</h2>
+      <p style="color:var(--muted)" data-i18n="ess_text">Le reste du guide est organisé pour vous permettre de trouver rapidement ce dont vous avez besoin.</p>
     </div>
     <div class="grid6">
-      <a class="tile fade" href="#wifi"><span class="ico">⌁</span><strong>Wi‑Fi</strong><small>Connexion</small></a>
-      <a class="tile fade" href="#metro"><span class="ico">M</span><strong>Métro</strong><small>Hoche · ligne 5</small></a>
-      <a class="tile fade" href="#nearby"><span class="ico">⌖</span><strong>À proximité</strong><small>Commerces & quartier</small></a>
+      <a class="tile fade" href="#wifi"><span class="ico">⌁</span><strong>Wi‑Fi</strong><small data-i18n="wifi_small">Connexion</small></a>
+      <a class="tile fade" href="#metro"><span class="ico">M</span><strong data-i18n="metro_short">Métro</strong><small data-i18n="metro_hint">Hoche · ligne 5</small></a>
+      <a class="tile fade" href="#nearby"><span class="ico">⌖</span><strong data-i18n="nearby_short">À proximité</strong><small data-i18n="nearby_hint">Commerces & quartier</small></a>
       <a class="tile fade" href="#apartment-tools"><span class="ico" aria-hidden="true">⌂</span><strong data-i18n="equipment_short">Équipements</strong><small data-i18n="equipment_hint">Serrure, canapé-lit et lave-linge</small></a>
-      <a class="tile fade" href="#transfer"><span class="ico">✦</span><strong>Transfert</strong><small>Aéroport & gare</small></a>
-      <a class="tile fade" href="#help"><span class="ico">☎</span><strong>Contact</strong><small>Besoin d’aide ?</small></a>
+      <a class="tile fade" href="#transfer"><span class="ico">✦</span><strong data-i18n="transfer_short">Transfert</strong><small data-i18n="transfer_hint">Aéroport & gare</small></a>
+      <a class="tile fade" href="#help"><span class="ico">☎</span><strong data-i18n="contact_short">Contact</strong><small data-i18n="help_btn">Besoin d’aide ?</small></a>
     </div>
   </div>
 </section>
@@ -324,7 +324,7 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
       <div class="wifi-row"><span data-i18n="network">Réseau</span><strong>Freebox-pantin</strong></div>
       <div class="wifi-row"><span data-i18n="password">Mot de passe</span><strong>welcomepantin</strong></div>
       <button class="btn gold full" id="copyWifi" data-i18n="copy">Copier le mot de passe</button>
-      <div id="copyStatus" style="font-size:12px;color:var(--gold);margin-top:10px;min-height:18px"></div>
+      <div id="copyStatus" role="status" style="font-size:12px;color:var(--gold);margin-top:10px;min-height:18px"></div>
     </div>
   </div>
 </section><section id="nearby" class="section">
@@ -503,13 +503,13 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
     </div>
     <div class="emergency fade">
       <div><strong>112</strong><small data-i18n="emergency">Urgences européennes</small></div>
-      <div><strong>15</strong><small>SAMU</small></div>
+      <div><strong>15</strong><small data-i18n="medical">Urgences médicales (SAMU)</small></div>
       <div><strong>17</strong><small data-i18n="police">Police</small></div>
       <div><strong>18</strong><small data-i18n="fire">Pompiers</small></div>
     </div>
   </div>
 </section><footer>
-  <div class="wrap foot"><span>Pantin Guest Guide</span><span>Paris • France</span></div>
+  <div class="wrap foot"><span data-i18n="guide_name">Guide d’accueil de Pantin</span><span data-i18n="guide_location">Paris • France</span></div>
 </footer>
 
 <button type="button" class="btn gold guest-chat-launch" id="guest-chat-launch" aria-haspopup="dialog" aria-controls="guest-chat" hidden></button>
@@ -530,8 +530,8 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
 <script>
 const T={
 fr:{
-hero_kicker:"VOTRE GUIDE DE SÉJOUR",hero_title:"Bienvenue à Pantin",hero_text:"Toutes les informations utiles pour profiter pleinement de votre appartement et de votre séjour à Paris.",start:"Commencer",help_btn:"Besoin d'aide ?",
-ess_kicker:"L'ESSENTIEL",ess_title:"Tout à portée de main",wifi_small:"Connexion instantanée",lock_short:"Serrure",lock_small:"Accès autonome",sofa_short:"Canapé-lit",sofa_small:"Mode d'emploi",washer_short:"Lave-linge",washer_small:"Lavage & séchage",metro_short:"Métro",checkout_short:"Départ",checkout_small:"Checklist simple",
+hero_kicker:"BIENVENUE",hero_title:"Bienvenue chez vous",hero_text:"Je vous souhaite un excellent séjour. Retrouvez ici tout ce dont vous avez besoin pour profiter de l’appartement, du quartier et de Paris.",start:"Commencer",help_btn:"Besoin d’aide ?",
+ess_kicker:"L’ESSENTIEL",ess_title:"Les informations utiles, immédiatement",wifi_small:"Connexion",lock_short:"Serrure",lock_small:"Accès autonome",sofa_short:"Canapé-lit",sofa_small:"Mode d'emploi",washer_short:"Lave-linge",washer_small:"Lavage & séchage",metro_short:"Métro",checkout_short:"Départ",checkout_small:"Checklist simple",
 wifi_title:"Connectez-vous en quelques secondes",wifi_text:"Le Wi-Fi haut débit est disponible dans tout l'appartement.",network:"Réseau",password:"Mot de passe",copy:"Copier le mot de passe",
 lock_title:"Serrure connectée",lock1:"Saisissez le code reçu avant votre arrivée.",lock2:"Validez le code sur le clavier.",lock3:"Attendez le déverrouillage puis ouvrez la porte.",lock_note:"Votre code personnel vous sera transmis avant le check-in.",
 washer_title:"Lave-linge séchant",
@@ -540,14 +540,30 @@ near:"À PROXIMITÉ",near_title:"Les essentiels du quartier",leclerc:"Centre com
 service:"SERVICE SUR DEMANDE",transfer_title:"Transfert privé",transfer_text:"Un transfert privé depuis ou vers les aéroports et principales gares parisiennes peut être organisé sur réservation et sous réserve de disponibilité, à bord d'une berline premium 100 % électrique.",night_text:"Découvrez Paris de nuit lors d’une visite privée avec chauffeur, à bord d’une Mercedes EQE 100 % électrique. Trois circuits sont proposés au départ de Paris.",night_btn:"Découvrir les circuits",transfer_btn:"Demander un transfert",
 before:"AVANT DE PARTIR",checkout_title:"Une dernière vérification",c1:"Fermer les fenêtres.",c2:"Éteindre les lumières.",c3:"Vérifier que vous n'avez rien oublié.",c4:"Respecter l'heure de départ indiquée dans votre réservation.",
 help_kicker:"BESOIN D'AIDE ?",help_title:"Je reste disponible",help_text:"En cas de question pendant votre séjour, contactez-moi directement via Airbnb, téléphone ou SMS.",emergency:"Urgences européennes",police:"Police",fire:"Pompiers",
-open_guide:"Accéder au guide",equipment_title:"Équipements de l’appartement",equipment_short:"Équipements",equipment_hint:"Serrure, canapé-lit et lave-linge",lock_trouble:"Si le code manque ou ne fonctionne pas, contactez-moi immédiatement sur Airbnb ou appelez le numéro indiqué dans votre réservation.",sofa_title:"Canapé-lit",sofa1:"Repérez la petite poignée en tissu à l’arrière du dossier.",sofa2:"Tirez la poignée vers vous pour déplier le canapé. Les draps se trouvent à l’intérieur.",sofa3:"Pour le replier, soulevez la même poignée et ramenez le canapé en position assise.",wash1:"Prenez une dosette de lessive dans le tiroir sous l’évier de la cuisine.",wash2:"Choisissez le programme de lavage ou de séchage adapté à votre linge.",food:"Épiceries de quartier",food_text:"Des épiceries de quartier permettent de faire des courses tard le soir. Les horaires varient selon le commerce.",parking:"Stationnement",parking_text:"Des places payantes sont disponibles dans la rue et des parkings privés payants se trouvent dans le quartier."
+open_guide:"Accéder au guide",equipment_title:"Équipements de l’appartement",equipment_short:"Équipements",equipment_hint:"Serrure, canapé-lit et lave-linge",lock_trouble:"Si le code manque ou ne fonctionne pas, contactez-moi immédiatement sur Airbnb ou appelez le numéro indiqué dans votre réservation.",sofa_title:"Canapé-lit",sofa1:"Repérez la petite poignée en tissu à l’arrière du dossier.",sofa2:"Tirez la poignée vers vous pour déplier le canapé. Les draps se trouvent à l’intérieur.",sofa3:"Pour le replier, soulevez la même poignée et ramenez le canapé en position assise.",wash1:"Prenez une dosette de lessive dans le tiroir sous l’évier de la cuisine.",wash2:"Choisissez le programme de lavage ou de séchage adapté à votre linge.",food:"Épiceries de quartier",food_text:"Des épiceries de quartier permettent de faire des courses tard le soir. Les horaires varient selon le commerce.",parking:"Stationnement",parking_text:"Des places payantes sont disponibles dans la rue et des parkings privés payants se trouvent dans le quartier.",
+guide_name:"Guide d’accueil de Pantin",guide_location:"Paris • France",language_label:"Langue du guide",
+ess_text:"Le reste du guide est organisé pour vous permettre de trouver rapidement ce dont vous avez besoin.",metro_hint:"Hoche · ligne 5",nearby_short:"À proximité",
+nearby_hint:"Commerces & quartier",transfer_short:"Transfert",transfer_hint:"Aéroport & gare",
+contact_short:"Contact",medical:"Urgences médicales (SAMU)",wifi_copied:"Mot de passe copié ✓"
 },
-en:{hero_kicker:"YOUR STAY GUIDE",hero_title:"Welcome to Pantin",hero_text:"Everything you need to enjoy your apartment and your stay in Paris.",start:"Get started",help_btn:"Need help?",ess_kicker:"ESSENTIALS",ess_title:"Everything at your fingertips",wifi_small:"Instant connection",lock_short:"Smart lock",lock_small:"Self check-in",sofa_short:"Sofa bed",sofa_small:"How to use it",washer_short:"Washer-dryer",washer_small:"Wash & dry",metro_short:"Metro",checkout_short:"Check-out",checkout_small:"Simple checklist",wifi_title:"Connect in seconds",wifi_text:"High-speed Wi-Fi is available throughout the apartment.",network:"Network",password:"Password",copy:"Copy password",lock_title:"Smart lock",lock1:"Enter the code sent before your arrival.",lock2:"Confirm the code on the keypad.",lock3:"Wait for the door to unlock, then open it.",lock_note:"Your personal access code will be sent before check-in.",washer_title:"Washer-dryer",move:"GETTING AROUND",metro_title:"Paris just minutes away",metro_text:"Hoche Metro Station (Line 5) is about a 3-minute walk away.",hoche_text:"Closest station, about a 3-minute walk.",central:"Central Paris",central_text:"Easy access to the main tourist areas.",canal_text:"A pleasant walk along the water is available at the end of the street.",maps:"Open Google Maps",near:"NEARBY",near_title:"Neighborhood essentials",leclerc:"Shopping center and supermarket just steps away.",service:"ON REQUEST",transfer_title:"Private transfer",transfer_text:"A private transfer to or from Paris airports and major train stations can be arranged on request and subject to availability, in a premium 100% electric sedan.",night_text:"Discover Paris by night on a private chauffeured tour in a fully electric Mercedes EQE. Choose from three routes departing from Paris.",night_btn:"Explore the tours",transfer_btn:"Request a transfer",before:"BEFORE YOU LEAVE",checkout_title:"One final check",c1:"Close the windows.",c2:"Turn off the lights.",c3:"Make sure you haven't left anything behind.",c4:"Please respect the check-out time shown in your booking.",help_kicker:"NEED HELP?",help_title:"I'm available",help_text:"If you need anything during your stay, contact me directly via Airbnb, phone, or text message.",emergency:"European emergency number",police:"Police",fire:"Fire brigade",
-open_guide:"Open the guide",equipment_title:"Apartment equipment",equipment_short:"Equipment",equipment_hint:"Smart lock, sofa bed and washer-dryer",lock_trouble:"If you haven’t received your code or it doesn’t work, contact me immediately on Airbnb or call the number listed in your reservation.",sofa_title:"Sofa bed",sofa1:"Find the small fabric handle behind the backrest.",sofa2:"Pull the handle towards you to unfold the sofa bed. The sheets are inside.",sofa3:"To fold it back, lift the same handle and return the sofa to its sitting position.",wash1:"Take a detergent pod from the drawer under the kitchen sink.",wash2:"Choose a wash or dry cycle that suits your laundry.",food:"Neighbourhood grocery shops",food_text:"Small grocery shops in the area are an option for late-evening shopping. Opening hours vary by shop.",parking:"Parking",parking_text:"Paid on-street parking and paid private car parks are available in the area."},
-pt:{hero_kicker:"GUIA DA SUA ESTADIA",hero_title:"Bem-vindo a Pantin",hero_text:"Todas as informações úteis para aproveitar o apartamento e a sua estadia em Paris.",start:"Começar",help_btn:"Precisa de ajuda?",ess_kicker:"O ESSENCIAL",ess_title:"Tudo ao seu alcance",wifi_small:"Conexão imediata",lock_short:"Fechadura",lock_small:"Check-in autônomo",sofa_short:"Sofá-cama",sofa_small:"Como utilizar",washer_short:"Lava e seca",washer_small:"Lavagem e secagem",metro_short:"Metrô",checkout_short:"Check-out",checkout_small:"Checklist simples",wifi_title:"Conecte-se em segundos",wifi_text:"Wi-Fi de alta velocidade disponível em todo o apartamento.",network:"Rede",password:"Senha",copy:"Copiar senha",lock_title:"Fechadura inteligente",lock1:"Digite o código enviado antes da chegada.",lock2:"Confirme o código no teclado.",lock3:"Aguarde o desbloqueio e abra a porta.",lock_note:"Seu código pessoal será enviado antes do check-in.",washer_title:"Lava e seca",move:"TRANSPORTE",metro_title:"Paris a poucos minutos",metro_text:"A estação Hoche (linha 5) fica a cerca de 3 minutos a pé.",hoche_text:"Estação mais próxima, a cerca de 3 minutos a pé.",central:"Centro de Paris",central_text:"Acesso fácil às principais zonas turísticas.",canal_text:"Um agradável passeio junto à água fica no fim da rua.",maps:"Abrir Google Maps",near:"POR PERTO",near_title:"Essenciais do bairro",leclerc:"Centro comercial e supermercado a poucos passos.",service:"SERVIÇO SOB PEDIDO",transfer_title:"Transfer privado",transfer_text:"Um transfer privado de ou para os aeroportos e principais estações de Paris pode ser organizado mediante reserva e disponibilidade, em um sedã premium 100% elétrico.",night_text:"Descubra Paris à noite num passeio privado com motorista, a bordo de um Mercedes EQE 100% elétrico. Escolha entre três percursos com partida de Paris.",night_btn:"Descobrir os passeios",transfer_btn:"Solicitar transfer",before:"ANTES DE SAIR",checkout_title:"Uma última verificação",c1:"Fechar as janelas.",c2:"Apagar as luzes.",c3:"Verificar se não esqueceu nada.",c4:"Respeitar o horário de check-out indicado na reserva.",help_kicker:"PRECISA DE AJUDA?",help_title:"Estou disponível",help_text:"Se precisar de algo durante a estadia, entre em contato comigo diretamente pelo Airbnb, telefone ou SMS.",emergency:"Emergências europeias",police:"Polícia",fire:"Bombeiros",
-open_guide:"Abrir o guia",equipment_title:"Equipamentos do apartamento",equipment_short:"Equipamentos",equipment_hint:"Fechadura, sofá-cama e máquina de lavar e secar",lock_trouble:"Se não recebeu o código ou se não funcionar, contacte-me imediatamente pelo Airbnb ou ligue para o número indicado na sua reserva.",sofa_title:"Sofá-cama",sofa1:"Procure a pequena alça de tecido atrás do encosto.",sofa2:"Puxe a alça para si para abrir o sofá-cama. Os lençóis estão no interior.",sofa3:"Para voltar a fechá-lo, levante a mesma alça e coloque o sofá na posição de assento.",wash1:"Tire uma cápsula de detergente da gaveta por baixo do lava-loiça da cozinha.",wash2:"Escolha o programa de lavagem ou secagem adequado à roupa.",food:"Mercearias de bairro",food_text:"Há mercearias onde pode fazer compras à noite. O horário varia de loja para loja.",parking:"Estacionamento",parking_text:"Há lugares pagos na rua e parques de estacionamento privados pagos na zona."},
-es:{hero_kicker:"GUÍA DE SU ESTANCIA",hero_title:"Bienvenido a Pantin",hero_text:"Toda la información útil para disfrutar del apartamento y de su estancia en París.",start:"Empezar",help_btn:"¿Necesita ayuda?",ess_kicker:"LO ESENCIAL",ess_title:"Todo al alcance de la mano",wifi_small:"Conexión instantánea",lock_short:"Cerradura",lock_small:"Entrada autónoma",sofa_short:"Sofá cama",sofa_small:"Cómo utilizarlo",washer_short:"Lavadora-secadora",washer_small:"Lavado y secado",metro_short:"Metro",checkout_short:"Salida",checkout_small:"Checklist sencilla",wifi_title:"Conéctese en segundos",wifi_text:"Wi-Fi de alta velocidad disponible en todo el apartamento.",network:"Red",password:"Contraseña",copy:"Copiar contraseña",lock_title:"Cerradura inteligente",lock1:"Introduzca el código enviado antes de su llegada.",lock2:"Confirme el código en el teclado.",lock3:"Espere a que se desbloquee y abra la puerta.",lock_note:"Su código personal será enviado antes del check-in.",washer_title:"Lavadora-secadora",move:"CÓMO MOVERSE",metro_title:"París a pocos minutos",metro_text:"La estación Hoche (línea 5) está a unos 3 minutos a pie.",hoche_text:"Estación más cercana, a unos 3 minutos a pie.",central:"Centro de París",central_text:"Acceso fácil a las principales zonas turísticas.",canal_text:"Un agradable paseo junto al agua se encuentra al final de la calle.",maps:"Abrir Google Maps",near:"CERCA",near_title:"Lo esencial del barrio",leclerc:"Centro comercial y supermercado a pocos pasos.",service:"SERVICIO BAJO PETICIÓN",transfer_title:"Traslado privado",transfer_text:"Se puede organizar un traslado privado desde o hacia los aeropuertos y principales estaciones de París, previa reserva y según disponibilidad, en una berlina premium 100 % eléctrica.",night_text:"Descubre París de noche en un recorrido privado con chófer a bordo de un Mercedes EQE 100 % eléctrico. Elige entre tres itinerarios con salida desde París.",night_btn:"Descubrir los recorridos",transfer_btn:"Solicitar traslado",before:"ANTES DE SALIR",checkout_title:"Una última comprobación",c1:"Cerrar las ventanas.",c2:"Apagar las luces.",c3:"Comprobar que no ha olvidado nada.",c4:"Respetar la hora de salida indicada en la reserva.",help_kicker:"¿NECESITA AYUDA?",help_title:"Estoy disponible",help_text:"Si necesita algo durante su estancia, puede contactarme directamente por Airbnb, teléfono o SMS.",emergency:"Emergencias europeas",police:"Policía",fire:"Bomberos",
-open_guide:"Abrir la guía",equipment_title:"Equipamiento del apartamento",equipment_short:"Equipamiento",equipment_hint:"Cerradura, sofá cama y lavadora-secadora",lock_trouble:"Si no has recibido el código o no funciona, contáctame de inmediato por Airbnb o llama al número indicado en tu reserva.",sofa_title:"Sofá cama",sofa1:"Busca la pequeña asa de tela detrás del respaldo.",sofa2:"Tira del asa hacia ti para abrir el sofá cama. Las sábanas están dentro.",sofa3:"Para cerrarlo, levanta la misma asa y devuelve el sofá a la posición de asiento.",wash1:"Toma una cápsula de detergente del cajón debajo del fregadero de la cocina.",wash2:"Elige un programa de lavado o secado adecuado para la ropa.",food:"Tiendas de alimentación",food_text:"Hay tiendas de barrio para comprar a última hora. El horario depende de cada comercio.",parking:"Aparcamiento",parking_text:"En la zona hay plazas de pago en la calle y aparcamientos privados de pago."}
+en:{hero_kicker:"WELCOME",hero_title:"Make yourself at home",hero_text:"I hope you have a wonderful stay. This guide has everything you need to enjoy the apartment, the neighbourhood and Paris.",start:"Get started",help_btn:"Need help?",ess_kicker:"ESSENTIALS",ess_title:"Practical information at a glance",wifi_small:"Getting connected",lock_short:"Smart lock",lock_small:"Self check-in",sofa_short:"Sofa bed",sofa_small:"How to use it",washer_short:"Washer-dryer",washer_small:"Wash & dry",metro_short:"Metro",checkout_short:"Check-out",checkout_small:"Simple checklist",wifi_title:"Connect in seconds",wifi_text:"High-speed Wi-Fi is available throughout the apartment.",network:"Network",password:"Password",copy:"Copy password",lock_title:"Smart lock",lock1:"Enter the code sent before your arrival.",lock2:"Confirm the code on the keypad.",lock3:"Wait for the door to unlock, then open it.",lock_note:"Your personal access code will be sent before check-in.",washer_title:"Washer-dryer",move:"GETTING AROUND",metro_title:"Paris just minutes away",metro_text:"Hoche Metro Station (Line 5) is about a 3-minute walk away.",hoche_text:"Closest station, about a 3-minute walk.",central:"Central Paris",central_text:"Easy access to the main tourist areas.",canal_text:"A pleasant walk along the canal starts at the end of the street.",maps:"Open Google Maps",near:"NEARBY",near_title:"Neighbourhood essentials",leclerc:"Shopping centre and supermarket just steps away.",service:"ON REQUEST",transfer_title:"Private transfer",transfer_text:"A private transfer to or from Paris airports and major train stations can be arranged on request and subject to availability, in a premium 100% electric sedan.",night_text:"Discover Paris by night on a private chauffeured tour in a fully electric Mercedes EQE. Choose from three routes departing from Paris.",night_btn:"Explore the tours",transfer_btn:"Request a transfer",before:"BEFORE YOU LEAVE",checkout_title:"One final check",c1:"Close the windows.",c2:"Turn off the lights.",c3:"Make sure you haven't left anything behind.",c4:"Please respect the check-out time shown in your booking.",help_kicker:"NEED HELP?",help_title:"I'm available",help_text:"If you need anything during your stay, contact me directly via Airbnb, phone, or text message.",emergency:"European emergency number",police:"Police",fire:"Fire brigade",
+open_guide:"Open the guide",equipment_title:"Apartment equipment",equipment_short:"Equipment",equipment_hint:"Smart lock, sofa bed and washer-dryer",lock_trouble:"If you haven’t received your code or it doesn’t work, contact me immediately on Airbnb or call the number listed in your reservation.",sofa_title:"Sofa bed",sofa1:"Find the small fabric handle behind the backrest.",sofa2:"Pull the handle towards you to unfold the sofa bed. The sheets are inside.",sofa3:"To fold it back, lift the same handle and return the sofa to its sitting position.",wash1:"Take a detergent pod from the drawer under the kitchen sink.",wash2:"Choose a wash or dry cycle that suits your laundry.",food:"Neighbourhood grocery shops",food_text:"Small grocery shops in the area are an option for late-evening shopping. Opening hours vary by shop.",parking:"Parking",parking_text:"Paid on-street parking and paid private car parks are available in the area.",
+guide_name:"Pantin Guest Guide",guide_location:"Paris • France",language_label:"Guide language",
+ess_text:"Use these shortcuts to find what you need quickly.",metro_hint:"Hoche · Line 5",nearby_short:"Nearby",
+nearby_hint:"Shops & neighbourhood",transfer_short:"Transfer",transfer_hint:"Airports & train stations",
+contact_short:"Contact",medical:"Medical emergencies (SAMU)",wifi_copied:"Password copied ✓"},
+pt:{hero_kicker:"BOAS-VINDAS",hero_title:"Sinta-se em casa",hero_text:"Desejo-lhe uma excelente estadia. Aqui encontra tudo o que precisa para aproveitar o apartamento, o bairro e Paris.",start:"Começar",help_btn:"Precisa de ajuda?",ess_kicker:"O ESSENCIAL",ess_title:"Informações úteis à mão",wifi_small:"Ligação à internet",lock_short:"Fechadura",lock_small:"Check-in autônomo",sofa_short:"Sofá-cama",sofa_small:"Como utilizar",washer_short:"Lava e seca",washer_small:"Lavagem e secagem",metro_short:"Metro",checkout_short:"Check-out",checkout_small:"Checklist simples",wifi_title:"Ligue-se em segundos",wifi_text:"Wi-Fi de alta velocidade disponível em todo o apartamento.",network:"Rede",password:"Palavra-passe",copy:"Copiar a palavra-passe",lock_title:"Fechadura inteligente",lock1:"Introduza o código enviado antes da sua chegada.",lock2:"Confirme o código no teclado.",lock3:"Aguarde o desbloqueio e abra a porta.",lock_note:"Receberá o seu código de acesso pessoal antes da chegada.",washer_title:"Máquina de lavar e secar",move:"DESLOCAÇÕES",metro_title:"Paris a poucos minutos",metro_text:"A estação Hoche (linha 5) fica a cerca de 3 minutos a pé.",hoche_text:"Estação mais próxima, a cerca de 3 minutos a pé.",central:"Centro de Paris",central_text:"Acesso fácil às principais zonas turísticas.",canal_text:"Um agradável passeio junto à água fica no fim da rua.",maps:"Abrir Google Maps",near:"POR PERTO",near_title:"Essenciais do bairro",leclerc:"Centro comercial e supermercado a poucos passos.",service:"SERVIÇO SOB PEDIDO",transfer_title:"Transporte privado",transfer_text:"É possível organizar transporte privado de ou para os aeroportos e as principais estações ferroviárias de Paris, num automóvel premium 100% elétrico, mediante reserva e disponibilidade.",night_text:"Descubra Paris à noite num passeio privado com motorista, a bordo de um Mercedes EQE 100% elétrico. Escolha entre três percursos com partida de Paris.",night_btn:"Descobrir os passeios",transfer_btn:"Pedir transporte privado",before:"ANTES DE SAIR",checkout_title:"Uma última verificação",c1:"Fechar as janelas.",c2:"Apagar as luzes.",c3:"Verifique se não se esqueceu de nada.",c4:"Respeite a hora de saída indicada na sua reserva.",help_kicker:"PRECISA DE AJUDA?",help_title:"Estou disponível",help_text:"Se precisar de alguma coisa durante a estadia, contacte-me diretamente pelo Airbnb, por telefone ou por SMS.",emergency:"Número europeu de emergência",police:"Polícia",fire:"Bombeiros",
+open_guide:"Abrir o guia",equipment_title:"Equipamentos do apartamento",equipment_short:"Equipamentos",equipment_hint:"Fechadura, sofá-cama e máquina de lavar e secar",lock_trouble:"Se não recebeu o código ou se não funcionar, contacte-me imediatamente pelo Airbnb ou ligue para o número indicado na sua reserva.",sofa_title:"Sofá-cama",sofa1:"Procure a pequena alça de tecido atrás do encosto.",sofa2:"Puxe a alça para si para abrir o sofá-cama. Os lençóis estão no interior.",sofa3:"Para voltar a fechá-lo, levante a mesma alça e coloque o sofá na posição de assento.",wash1:"Tire uma cápsula de detergente da gaveta por baixo do lava-loiça da cozinha.",wash2:"Escolha o programa de lavagem ou secagem adequado à roupa.",food:"Mercearias de bairro",food_text:"Há mercearias onde pode fazer compras à noite. O horário varia de loja para loja.",parking:"Estacionamento",parking_text:"Há lugares pagos na rua e parques de estacionamento privados pagos na zona.",
+guide_name:"Guia de boas-vindas de Pantin",guide_location:"Paris • França",language_label:"Idioma do guia",
+ess_text:"Use estes atalhos para encontrar rapidamente o que precisa.",metro_hint:"Hoche · linha 5",nearby_short:"Por perto",
+nearby_hint:"Comércio e bairro",transfer_short:"Transporte",transfer_hint:"Aeroportos e estações",
+contact_short:"Contacto",medical:"Emergências médicas (SAMU)",wifi_copied:"Palavra-passe copiada ✓"},
+es:{hero_kicker:"BIENVENIDA",hero_title:"Siéntete como en casa",hero_text:"Te deseo una estancia estupenda. Aquí encontrarás todo lo que necesitas para disfrutar del apartamento, del barrio y de París.",start:"Empezar",help_btn:"¿Necesitas ayuda?",ess_kicker:"LO ESENCIAL",ess_title:"Información útil de un vistazo",wifi_small:"Conexión a internet",lock_short:"Cerradura",lock_small:"Entrada autónoma",sofa_short:"Sofá cama",sofa_small:"Cómo utilizarlo",washer_short:"Lavadora-secadora",washer_small:"Lavado y secado",metro_short:"Metro",checkout_short:"Salida",checkout_small:"Checklist sencilla",wifi_title:"Conéctate en segundos",wifi_text:"Wi-Fi de alta velocidad disponible en todo el apartamento.",network:"Red",password:"Contraseña",copy:"Copiar contraseña",lock_title:"Cerradura inteligente",lock1:"Introduce el código que recibiste antes de llegar.",lock2:"Confirma el código en el teclado.",lock3:"Espera a que la cerradura se desbloquee y abre la puerta.",lock_note:"Recibirás tu código personal de acceso antes de llegar.",washer_title:"Lavadora-secadora",move:"CÓMO MOVERSE",metro_title:"París a pocos minutos",metro_text:"La estación Hoche (línea 5) está a unos 3 minutos a pie.",hoche_text:"Estación más cercana, a unos 3 minutos a pie.",central:"Centro de París",central_text:"Acceso fácil a las principales zonas turísticas.",canal_text:"Un agradable paseo junto al agua se encuentra al final de la calle.",maps:"Abrir Google Maps",near:"CERCA",near_title:"Lo esencial del barrio",leclerc:"Centro comercial y supermercado a pocos pasos.",service:"SERVICIO BAJO PETICIÓN",transfer_title:"Traslado privado",transfer_text:"Se puede organizar un traslado privado desde o hacia los aeropuertos y principales estaciones de París, previa reserva y según disponibilidad, en una berlina premium 100 % eléctrica.",night_text:"Descubre París de noche en un recorrido privado con chófer a bordo de un Mercedes EQE 100 % eléctrico. Elige entre tres itinerarios con salida desde París.",night_btn:"Descubrir los recorridos",transfer_btn:"Solicitar traslado",before:"ANTES DE SALIR",checkout_title:"Una última comprobación",c1:"Cerrar las ventanas.",c2:"Apagar las luces.",c3:"Comprueba que no te has dejado nada.",c4:"Respeta la hora de salida indicada en tu reserva.",help_kicker:"¿NECESITAS AYUDA?",help_title:"Estoy disponible",help_text:"Si necesitas algo durante tu estancia, puedes contactarme directamente por Airbnb, teléfono o SMS.",emergency:"Número europeo de emergencias",police:"Policía",fire:"Bomberos",
+open_guide:"Abrir la guía",equipment_title:"Equipamiento del apartamento",equipment_short:"Equipamiento",equipment_hint:"Cerradura, sofá cama y lavadora-secadora",lock_trouble:"Si no has recibido el código o no funciona, contáctame de inmediato por Airbnb o llama al número indicado en tu reserva.",sofa_title:"Sofá cama",sofa1:"Busca la pequeña asa de tela detrás del respaldo.",sofa2:"Tira del asa hacia ti para abrir el sofá cama. Las sábanas están dentro.",sofa3:"Para cerrarlo, levanta la misma asa y devuelve el sofá a la posición de asiento.",wash1:"Toma una cápsula de detergente del cajón debajo del fregadero de la cocina.",wash2:"Elige un programa de lavado o secado adecuado para la ropa.",food:"Tiendas de alimentación",food_text:"Hay tiendas de barrio para comprar a última hora. El horario depende de cada comercio.",parking:"Aparcamiento",parking_text:"En la zona hay plazas de pago en la calle y aparcamientos privados de pago.",
+guide_name:"Guía de bienvenida de Pantin",guide_location:"París • Francia",language_label:"Idioma de la guía",
+ess_text:"Usa estos accesos directos para encontrar enseguida lo que necesitas.",metro_hint:"Hoche · línea 5",nearby_short:"Cerca del apartamento",
+nearby_hint:"Comercios y barrio",transfer_short:"Traslado",transfer_hint:"Aeropuertos y estaciones",
+contact_short:"Contacto",medical:"Urgencias médicas (SAMU)",wifi_copied:"Contraseña copiada ✓"}
 };
 const recommendationText = {
   "fr": {
@@ -631,7 +647,7 @@ const recommendationText = {
     "rec_ourcq_link_1": "Explorar a zona do canal",
     "rec_atelier_p1_title": "Atelier P1",
     "rec_atelier_p1_text": "Uma padaria artesanal especializada em pão biológico de massa mãe. Passe por lá para o pequeno-almoço ou para comprar pão para um piquenique junto ao canal.",
-    "rec_atelier_p1_link_1": "Morada e horários da Atelier P1",
+    "rec_atelier_p1_link_1": "Morada e horários da padaria Atelier P1",
     "rec_brunello_title": "Brunello",
     "rec_brunello_text": "Um restaurante italiano à beira do canal, com pizzas e pratos caseiros. É uma opção prática para jantar em Pantin na noite da chegada.",
     "rec_brunello_link_1": "Ementa e reservas no Brunello",
@@ -715,17 +731,45 @@ const nightText = {
 };
 const nightShareStatus = document.getElementById("night-share-status");
 
-function setLang(lang){
- const d={...(T[lang]||T.fr),...(recommendationText[lang]||recommendationText.fr),...(nightText[lang]||nightText.fr)};
- nightShareStatus.textContent="";
- document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
- document.getElementById("paris-by-night-link").href=`https://parisbynightexperience.com/${T[lang] ? lang : "fr"}/`;
- document.documentElement.lang=lang;
- localStorage.setItem("guideLang",lang);
- document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+const languageButtons = document.querySelectorAll("[data-lang]");
+const guideBrand = document.querySelector(".brand");
+const languagePicker = document.querySelector(".langs");
+const copyStatus = document.getElementById("copyStatus");
+
+function setLang(requestedLanguage) {
+ const lang = Object.hasOwn(T, requestedLanguage) ? requestedLanguage : "fr";
+ const translations = {...T[lang], ...recommendationText[lang], ...nightText[lang]};
+ document.querySelectorAll("[data-i18n]").forEach(element => {
+  element.textContent = translations[element.dataset.i18n] ?? element.textContent;
+ });
+ guideBrand.setAttribute("aria-label", translations.guide_name);
+ languagePicker.setAttribute("aria-label", translations.language_label);
+ nightShareStatus.textContent = "";
+ copyStatus.textContent = "";
+ document.getElementById("paris-by-night-link").href = `https://parisbynightexperience.com/${lang}/`;
+ document.documentElement.lang = lang;
+ languageButtons.forEach(button => {
+  const active = button.dataset.lang === lang;
+  button.classList.toggle("active", active);
+  button.setAttribute("aria-pressed", active);
+ });
+ try {
+  localStorage.setItem("guideLang", lang);
+ } catch {
+  // The current selection still applies when storage is unavailable.
+ }
 }
-document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-setLang(localStorage.getItem("guideLang")||"fr");
+
+languageButtons.forEach(button => {
+ button.addEventListener("click", () => setLang(button.dataset.lang));
+});
+let preferredLanguage;
+try {
+ preferredLanguage = localStorage.getItem("guideLang");
+} catch {
+ // The guide starts in French when storage is unavailable.
+}
+setLang(preferredLanguage);
 
 const nightShareButton = document.getElementById("night-share");
 nightShareButton.hidden = !navigator.share && !navigator.clipboard?.writeText;
@@ -751,12 +795,16 @@ nightShareButton.onclick = async () => {
  }
 };
 
-document.getElementById("copyWifi").onclick=async()=>{
- try{await navigator.clipboard.writeText("welcomepantin");
- const msg={fr:"Mot de passe copié ✓",en:"Password copied ✓",pt:"Senha copiada ✓",es:"Contraseña copiada ✓"};
- document.getElementById("copyStatus").textContent=msg[document.documentElement.lang]||msg.fr;
- setTimeout(()=>document.getElementById("copyStatus").textContent="",2200)
- }catch(e){document.getElementById("copyStatus").textContent="welcomepantin";}
+let copyStatusTimeout;
+document.getElementById("copyWifi").onclick = async () => {
+ clearTimeout(copyStatusTimeout);
+ try {
+  await navigator.clipboard.writeText("welcomepantin");
+  copyStatus.textContent = T[document.documentElement.lang].wifi_copied;
+  copyStatusTimeout = setTimeout(() => { copyStatus.textContent = ""; }, 2200);
+ } catch {
+  copyStatus.textContent = "welcomepantin";
+ }
 };
 
 function openEquipment(hash) {
@@ -775,6 +823,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".fade").forEach(x=>io.observe(x));
 </script>
 <script src="guest-chat-stay.js?v=2" defer></script>
-<script src="guest-chat.js?v=3" defer></script>
+<script src="guest-chat.js?v=4" defer></script>
 </body>
 </html>
