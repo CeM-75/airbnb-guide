@@ -141,6 +141,10 @@ h3{font-size:27px;font-weight:500}
 }
 .transfer-box{display:flex;justify-content:space-between;align-items:center;gap:30px}
 .transfer-box + .transfer-box{margin-top:36px;padding-top:36px;border-top:1px solid rgba(212,175,55,.2)}
+#paris-by-night{scroll-margin-top:84px}
+.transfer-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-shrink:0;max-width:100%}
+.transfer-instagram{display:inline-flex;align-items:center;min-height:44px;color:#d9cba5;font-size:.86rem;text-underline-offset:.2em;text-decoration:underline}
+.transfer-instagram:hover,.transfer-instagram:focus-visible{color:var(--gold2)}
 .checks{display:grid;gap:10px}
 .check{
   display:flex;gap:12px;align-items:center;padding:16px 18px;border-radius:16px;background:#111;border:1px solid rgba(255,255,255,.06)
@@ -335,12 +339,15 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
     </div>
     <a class="btn gold" href="#help" data-i18n="transfer_btn">Demander un transfert</a>
   </div>
-  <div class="wrap transfer-box fade">
+  <div class="wrap transfer-box fade" id="paris-by-night">
     <div style="max-width:700px">
       <h2>Paris by Night Experience</h2>
       <p style="color:#c5c1b7" data-i18n="night_text">Découvrez Paris de nuit lors d’une visite privée avec chauffeur, à bord d’une Mercedes EQE 100 % électrique. Trois circuits sont proposés au départ de Paris.</p>
     </div>
-    <a class="btn gold" id="paris-by-night-link" href="https://parisbynightexperience.com/fr/" data-i18n="night_btn">Découvrir les circuits</a>
+    <div class="transfer-actions">
+      <a class="btn gold" id="paris-by-night-link" href="https://parisbynightexperience.com/fr/" data-i18n="night_btn">Découvrir les circuits</a>
+      <a class="transfer-instagram" href="https://www.instagram.com/parisbynightexperience/">Instagram <span aria-hidden="true">&nbsp;↗</span></a>
+    </div>
   </div>
 </section><section id="checkout" class="section dark">
   <div class="wrap">
