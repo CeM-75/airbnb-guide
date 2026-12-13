@@ -75,6 +75,8 @@
     checkoutTasks: "#checkout",
     luggage: "#help",
     wifiProblem: "#help",
+    sofa: "#sofa",
+    washer: "#washer",
     contact: "#help",
     gareDuNord: "#metro",
     transfer: "#help",
