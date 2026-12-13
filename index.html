@@ -140,6 +140,25 @@ h3{font-size:27px;font-weight:500}
 }
 .smallcard .tag{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.15em}
 .smallcard p{color:var(--muted);margin-bottom:0}
+#recommendations-title{font-size:clamp(1.9rem,5vw,3.6rem)}
+.recommendation-group + .recommendation-group{margin-top:36px}
+.recommendation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.recommendation-grid-paris{grid-template-columns:repeat(3,minmax(0,1fr))}
+.recommendation-card{
+  display:flex;flex-direction:column;gap:12px;padding:20px;
+  border:1px solid rgba(255,255,255,.1);border-radius:16px;background:#111
+}
+.recommendation-card-wide{grid-column:1 / -1;border-color:var(--line)}
+.recommendation-card h4{margin:0;color:var(--text);font-size:1.08rem;line-height:1.3}
+.recommendation-card p{margin:0;color:#d4d0c6}
+.recommendation-card .recommendation-address{color:var(--muted);font-size:.875rem}
+.recommendation-links{display:flex;flex-wrap:wrap;column-gap:18px;margin-top:auto}
+.recommendation-links a{
+  display:inline-flex;align-items:center;min-height:44px;color:var(--gold2);
+  font-size:.875rem;text-decoration:underline;text-underline-offset:.2em
+}
+.recommendation-links a:hover{color:var(--text)}
+.recommendation-links a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .transfer{
   background:
     radial-gradient(circle at 90% 15%,rgba(212,175,55,.15),transparent 25%),
@@ -147,7 +166,7 @@ h3{font-size:27px;font-weight:500}
 }
 .transfer-box{display:flex;justify-content:space-between;align-items:center;gap:30px}
 .transfer-box + .transfer-box{margin-top:36px;padding-top:36px;border-top:1px solid rgba(212,175,55,.2)}
-#paris-by-night,#apartment-tools,#essentials{scroll-margin-top:84px}
+#paris-by-night,#apartment-tools,#essentials,#recommendations{scroll-margin-top:84px}
 .transfer-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-shrink:0;max-width:100%}
 .transfer-instagram{
   display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px 4px 6px;
@@ -175,7 +194,7 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
   .brand span:last-child{display:none}
   .section{padding:62px 0}
   .grid6,.cards3{grid-template-columns:1fr 1fr}
-  .split{grid-template-columns:1fr}
+  .split,.recommendation-grid{grid-template-columns:1fr}
   .transfer-box{align-items:flex-start;flex-direction:column}
   .emergency{grid-template-columns:1fr 1fr}
 }
@@ -223,6 +242,7 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
     <p class="lead" >Je vous souhaite un excellent séjour. Retrouvez ici tout ce dont vous avez besoin pour profiter de l’appartement, du quartier et de Paris.</p>
     <div class="actions">
       <a class="btn gold" href="#essentials" data-i18n="open_guide">Accéder au guide</a>
+      <a class="btn ghost" href="#recommendations" data-i18n="recommendations_link">Recommandations</a>
     </div>
   </div>
 </section>
@@ -325,6 +345,83 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
     </div>
   </div>
 </section>
+<section id="recommendations" class="section" aria-labelledby="recommendations-title">
+  <div class="wrap">
+    <div class="heading">
+      <h2 id="recommendations-title" data-i18n="recommendations_title">Mes recommandations pour votre séjour</h2>
+    </div>
+    <div class="recommendation-group">
+      <h3 data-i18n="recommendations_nearby">Près de l’appartement</h3>
+      <div class="recommendation-grid">
+        <article class="recommendation-card recommendation-card-wide">
+          <h4 data-i18n="rec_zenith_title">Zénith Paris – La Villette</h4>
+          <p data-i18n="rec_zenith_text">Vous venez pour un concert ? Le Zénith est une grande salle de spectacles située dans le parc de la Villette. Depuis l’appartement, vous pouvez y aller à pied ou prendre la ligne 5 de Hoche à Porte de Pantin, à un arrêt, puis traverser une partie du parc à pied.</p>
+          <div class="recommendation-links">
+            <a href="https://le-zenith.com/" data-i18n="rec_zenith_link_1">Programme des concerts</a>
+            <a href="https://le-zenith.com/pages/preparer-votre-venue" data-i18n="rec_zenith_link_2">Accès au Zénith</a>
+          </div>
+        </article>
+        <article class="recommendation-card">
+          <h4 data-i18n="rec_villette_title">Parc de la Villette</h4>
+          <p data-i18n="rec_villette_text">Le canal de l’Ourcq traverse ce grand parc parisien, où l’on trouve des pelouses, des jardins et des pavillons rouges. C’est une bonne sortie en famille ou pour un pique-nique. Si le temps se couvre, la Cité des sciences et de l’industrie se trouve dans le parc.</p>
+          <div class="recommendation-links">
+            <a href="https://parisjetaime.com/culture/parc-de-la-villette-plein-air-p3575" data-i18n="rec_villette_link_1">Découvrir le parc de la Villette</a>
+          </div>
+        </article>
+        <article class="recommendation-card">
+          <h4 data-i18n="rec_ourcq_title">Canal de l’Ourcq</h4>
+          <p data-i18n="rec_ourcq_text">Pour une première balade à Pantin, rejoignez le canal et suivez les berges en direction de Paris. Vous longerez les quais avant d’arriver au parc de la Villette. L’itinéraire se prête aussi à une courte promenade le jour de votre arrivée.</p>
+          <div class="recommendation-links">
+            <a href="https://www.tourisme93.com/pantin-quartier-canal-ourcq-mairie.html" data-i18n="rec_ourcq_link_1">Explorer le quartier du canal</a>
+          </div>
+        </article>
+        <article class="recommendation-card">
+          <h4 data-i18n="rec_atelier_p1_title">Atelier P1</h4>
+          <p class="recommendation-address">41 bis rue Hoche, Pantin</p>
+          <p data-i18n="rec_atelier_p1_text">Une boulangerie artisanale spécialisée dans le pain bio au levain. Passez-y pour le petit-déjeuner ou pour prendre du pain avant un pique-nique au bord du canal.</p>
+          <div class="recommendation-links">
+            <a href="https://atelierp1.fr/nos-lieux/" data-i18n="rec_atelier_p1_link_1">Adresse et horaires d’Atelier P1</a>
+          </div>
+        </article>
+        <article class="recommendation-card">
+          <h4 data-i18n="rec_brunello_title">Brunello</h4>
+          <p class="recommendation-address">22 quai de l’Aisne, Pantin</p>
+          <p data-i18n="rec_brunello_text">Un restaurant italien au bord du canal, avec des pizzas et une cuisine maison. C’est une adresse pratique pour dîner à Pantin le soir de votre arrivée.</p>
+          <div class="recommendation-links">
+            <a href="https://www.restaurantbrunello.fr/" data-i18n="rec_brunello_link_1">Carte et réservation chez Brunello</a>
+          </div>
+        </article>
+      </div>
+    </div>
+    <div class="recommendation-group">
+      <h3 data-i18n="recommendations_paris">À découvrir à Paris</h3>
+      <div class="recommendation-grid recommendation-grid-paris">
+        <article class="recommendation-card">
+          <h4 data-i18n="rec_marais_title">Le Marais et le musée Carnavalet</h4>
+          <p data-i18n="rec_marais_text">Commencez sous les arcades de la place des Vosges, puis remontez vers le musée Carnavalet pour découvrir l’histoire de Paris. Ses collections permanentes sont gratuites. Depuis Hoche, le métro ligne 5 vous dépose à Bréguet-Sabin sans changement.</p>
+          <div class="recommendation-links">
+            <a href="https://carnavalet.paris.fr/visiter/informations-pratiques" data-i18n="rec_marais_link_1">Préparer votre visite au musée Carnavalet</a>
+          </div>
+        </article>
+        <article class="recommendation-card">
+          <h4 data-i18n="rec_notre_dame_title">Notre-Dame et l’île de la Cité</h4>
+          <p data-i18n="rec_notre_dame_text">L’île de la Cité, au milieu de la Seine, est un bon point de départ pour découvrir le Paris historique. Visitez la cathédrale Notre-Dame, dont l’entrée est gratuite, puis longez les quais. À quelques rues, la Sainte-Chapelle vaut le détour pour ses grands vitraux. L’entrée y est payante.</p>
+          <div class="recommendation-links">
+            <a href="https://www.notredamedeparis.fr/visiter/" data-i18n="rec_notre_dame_link_1">Visiter Notre-Dame</a>
+            <a href="https://www.sainte-chapelle.fr/visiter/informations-pratiques" data-i18n="rec_notre_dame_link_2">Visiter la Sainte-Chapelle</a>
+          </div>
+        </article>
+        <article class="recommendation-card">
+          <h4 data-i18n="rec_eiffel_title">Tour Eiffel, Trocadéro et Bir-Hakeim</h4>
+          <p data-i18n="rec_eiffel_text">Commencez au Trocadéro pour une vue de face sur la tour Eiffel, puis descendez vers la Seine et rejoignez le pont de Bir-Hakeim. Le pont offre un autre angle, avec le fleuve au premier plan. La balade est gratuite.</p>
+          <div class="recommendation-links">
+            <a href="https://www.toureiffel.paris/fr/actualites/visite/que-voir-autour-de-la-tour-eiffel" data-i18n="rec_eiffel_link_1">Découvrir les points de vue autour de la tour Eiffel</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="transfer" class="section transfer">
   <div class="wrap transfer-box fade">
     <div style="max-width:700px">
@@ -419,8 +516,138 @@ open_guide:"Abrir o guia",equipment_title:"Equipamentos do apartamento",equipmen
 es:{hero_kicker:"GUÍA DE SU ESTANCIA",hero_title:"Bienvenido a Pantin",hero_text:"Toda la información útil para disfrutar del apartamento y de su estancia en París.",start:"Empezar",help_btn:"¿Necesita ayuda?",ess_kicker:"LO ESENCIAL",ess_title:"Todo al alcance de la mano",wifi_small:"Conexión instantánea",lock_short:"Cerradura",lock_small:"Entrada autónoma",sofa_short:"Sofá cama",sofa_small:"Cómo utilizarlo",washer_short:"Lavadora-secadora",washer_small:"Lavado y secado",metro_short:"Metro",checkout_short:"Salida",checkout_small:"Checklist sencilla",wifi_title:"Conéctese en segundos",wifi_text:"Wi-Fi de alta velocidad disponible en todo el apartamento.",network:"Red",password:"Contraseña",copy:"Copiar contraseña",lock_title:"Cerradura inteligente",lock1:"Introduzca el código enviado antes de su llegada.",lock2:"Confirme el código en el teclado.",lock3:"Espere a que se desbloquee y abra la puerta.",lock_note:"Su código personal será enviado antes del check-in.",washer_title:"Lavadora-secadora",move:"CÓMO MOVERSE",metro_title:"París a pocos minutos",metro_text:"La estación Hoche (línea 5) está a unos 3 minutos a pie.",hoche_text:"Estación más cercana, a unos 3 minutos a pie.",central:"Centro de París",central_text:"Acceso fácil a las principales zonas turísticas.",canal_text:"Un agradable paseo junto al agua se encuentra al final de la calle.",maps:"Abrir Google Maps",near:"CERCA",near_title:"Lo esencial del barrio",leclerc:"Centro comercial y supermercado a pocos pasos.",service:"SERVICIO BAJO PETICIÓN",transfer_title:"Traslado privado",transfer_text:"Se puede organizar un traslado privado desde o hacia los aeropuertos y principales estaciones de París, previa reserva y según disponibilidad, en una berlina premium 100 % eléctrica.",night_text:"Descubre París de noche en un recorrido privado con chófer a bordo de un Mercedes EQE 100 % eléctrico. Elige entre tres itinerarios con salida desde París.",night_btn:"Descubrir los recorridos",transfer_btn:"Solicitar traslado",before:"ANTES DE SALIR",checkout_title:"Una última comprobación",c1:"Cerrar las ventanas.",c2:"Apagar las luces.",c3:"Comprobar que no ha olvidado nada.",c4:"Respetar la hora de salida indicada en la reserva.",help_kicker:"¿NECESITA AYUDA?",help_title:"Estoy disponible",help_text:"Si necesita algo durante su estancia, puede contactarme directamente por Airbnb, teléfono o SMS.",emergency:"Emergencias europeas",police:"Policía",fire:"Bomberos",
 open_guide:"Abrir la guía",equipment_title:"Equipamiento del apartamento",equipment_short:"Equipamiento",equipment_hint:"Cerradura, sofá cama y lavadora-secadora",lock_trouble:"Si no has recibido el código o no funciona, contáctame de inmediato por Airbnb o llama al número indicado en tu reserva.",sofa_title:"Sofá cama",sofa1:"Busca la pequeña asa de tela detrás del respaldo.",sofa2:"Tira del asa hacia ti para abrir el sofá cama. Las sábanas están dentro.",sofa3:"Para cerrarlo, levanta la misma asa y devuelve el sofá a la posición de asiento.",wash1:"Toma una cápsula de detergente del cajón debajo del fregadero de la cocina.",wash2:"Elige un programa de lavado o secado adecuado para la ropa.",food:"Tiendas de alimentación",food_text:"Hay tiendas de barrio para comprar a última hora. El horario depende de cada comercio.",parking:"Aparcamiento",parking_text:"En la zona hay plazas de pago en la calle y aparcamientos privados de pago."}
 };
+const recommendationText = {
+  "fr": {
+    "recommendations_link": "Recommandations",
+    "recommendations_title": "Mes recommandations pour votre séjour",
+    "recommendations_nearby": "Près de l’appartement",
+    "recommendations_paris": "À découvrir à Paris",
+    "rec_zenith_title": "Zénith Paris – La Villette",
+    "rec_zenith_text": "Vous venez pour un concert ? Le Zénith est une grande salle de spectacles située dans le parc de la Villette. Depuis l’appartement, vous pouvez y aller à pied ou prendre la ligne 5 de Hoche à Porte de Pantin, à un arrêt, puis traverser une partie du parc à pied.",
+    "rec_zenith_link_1": "Programme des concerts",
+    "rec_zenith_link_2": "Accès au Zénith",
+    "rec_villette_title": "Parc de la Villette",
+    "rec_villette_text": "Le canal de l’Ourcq traverse ce grand parc parisien, où l’on trouve des pelouses, des jardins et des pavillons rouges. C’est une bonne sortie en famille ou pour un pique-nique. Si le temps se couvre, la Cité des sciences et de l’industrie se trouve dans le parc.",
+    "rec_villette_link_1": "Découvrir le parc de la Villette",
+    "rec_ourcq_title": "Canal de l’Ourcq",
+    "rec_ourcq_text": "Pour une première balade à Pantin, rejoignez le canal et suivez les berges en direction de Paris. Vous longerez les quais avant d’arriver au parc de la Villette. L’itinéraire se prête aussi à une courte promenade le jour de votre arrivée.",
+    "rec_ourcq_link_1": "Explorer le quartier du canal",
+    "rec_atelier_p1_title": "Atelier P1",
+    "rec_atelier_p1_text": "Une boulangerie artisanale spécialisée dans le pain bio au levain. Passez-y pour le petit-déjeuner ou pour prendre du pain avant un pique-nique au bord du canal.",
+    "rec_atelier_p1_link_1": "Adresse et horaires d’Atelier P1",
+    "rec_brunello_title": "Brunello",
+    "rec_brunello_text": "Un restaurant italien au bord du canal, avec des pizzas et une cuisine maison. C’est une adresse pratique pour dîner à Pantin le soir de votre arrivée.",
+    "rec_brunello_link_1": "Carte et réservation chez Brunello",
+    "rec_marais_title": "Le Marais et le musée Carnavalet",
+    "rec_marais_text": "Commencez sous les arcades de la place des Vosges, puis remontez vers le musée Carnavalet pour découvrir l’histoire de Paris. Ses collections permanentes sont gratuites. Depuis Hoche, le métro ligne 5 vous dépose à Bréguet-Sabin sans changement.",
+    "rec_marais_link_1": "Préparer votre visite au musée Carnavalet",
+    "rec_notre_dame_title": "Notre-Dame et l’île de la Cité",
+    "rec_notre_dame_text": "L’île de la Cité, au milieu de la Seine, est un bon point de départ pour découvrir le Paris historique. Visitez la cathédrale Notre-Dame, dont l’entrée est gratuite, puis longez les quais. À quelques rues, la Sainte-Chapelle vaut le détour pour ses grands vitraux. L’entrée y est payante.",
+    "rec_notre_dame_link_1": "Visiter Notre-Dame",
+    "rec_notre_dame_link_2": "Visiter la Sainte-Chapelle",
+    "rec_eiffel_title": "Tour Eiffel, Trocadéro et Bir-Hakeim",
+    "rec_eiffel_text": "Commencez au Trocadéro pour une vue de face sur la tour Eiffel, puis descendez vers la Seine et rejoignez le pont de Bir-Hakeim. Le pont offre un autre angle, avec le fleuve au premier plan. La balade est gratuite.",
+    "rec_eiffel_link_1": "Découvrir les points de vue autour de la tour Eiffel"
+  },
+  "en": {
+    "recommendations_link": "Recommendations",
+    "recommendations_title": "My recommendations for your stay",
+    "recommendations_nearby": "Around the apartment",
+    "recommendations_paris": "Explore Paris",
+    "rec_zenith_title": "Zénith Paris – La Villette",
+    "rec_zenith_text": "In town for a concert? The Zénith is a major live music venue in Parc de la Villette. You can walk from the apartment, or take metro line 5 from Hoche one stop to Porte de Pantin and walk through part of the park.",
+    "rec_zenith_link_1": "Concert listings",
+    "rec_zenith_link_2": "Getting to the Zénith",
+    "rec_villette_title": "Parc de la Villette",
+    "rec_villette_text": "The Canal de l’Ourcq runs through this large Paris park, with lawns, gardens and bright red pavilions. It’s a good spot for a family outing or a picnic. The Cité des sciences et de l’industrie is inside the park if the weather turns.",
+    "rec_villette_link_1": "Explore Parc de la Villette",
+    "rec_ourcq_title": "Canal de l’Ourcq",
+    "rec_ourcq_text": "For a first walk in Pantin, head to the canal and follow its banks towards Paris. The towpath takes you to Parc de la Villette. You can also walk a shorter stretch on the day you arrive.",
+    "rec_ourcq_link_1": "Explore the canal neighbourhood",
+    "rec_atelier_p1_title": "Atelier P1",
+    "rec_atelier_p1_text": "An artisan bakery specialising in organic sourdough bread. Stop by for breakfast or pick up a loaf for a picnic by the canal.",
+    "rec_atelier_p1_link_1": "Atelier P1 location and opening hours",
+    "rec_brunello_title": "Brunello",
+    "rec_brunello_text": "A canalside Italian restaurant serving pizza and homemade dishes. A handy place for dinner in Pantin on the evening you arrive.",
+    "rec_brunello_link_1": "Brunello menu and reservations",
+    "rec_marais_title": "Le Marais and the Musée Carnavalet",
+    "rec_marais_text": "Start under the arcades of Place des Vosges, then head to the Musée Carnavalet to discover the history of Paris. The permanent collections are free. Take metro line 5 from Hoche directly to Bréguet-Sabin.",
+    "rec_marais_link_1": "Plan your visit to the Musée Carnavalet",
+    "rec_notre_dame_title": "Notre-Dame and Île de la Cité",
+    "rec_notre_dame_text": "Île de la Cité, in the middle of the Seine, is a good starting point for exploring historic Paris. Visit Notre-Dame Cathedral, which is free to enter, then stroll along the river. Nearby Sainte-Chapelle is worth a visit for its tall stained-glass windows. Admission is charged there.",
+    "rec_notre_dame_link_1": "Visit Notre-Dame",
+    "rec_notre_dame_link_2": "Visit Sainte-Chapelle",
+    "rec_eiffel_title": "Eiffel Tower, Trocadéro and Bir-Hakeim",
+    "rec_eiffel_text": "Start at Trocadéro for a head-on view of the Eiffel Tower, then walk down towards the Seine and on to Pont de Bir-Hakeim. From the bridge, you’ll see the tower from another angle, with the river in the foreground. The walk is free.",
+    "rec_eiffel_link_1": "Find views around the Eiffel Tower"
+  },
+  "pt": {
+    "recommendations_link": "Recomendações",
+    "recommendations_title": "As minhas recomendações para a sua estadia",
+    "recommendations_nearby": "Perto do apartamento",
+    "recommendations_paris": "A descobrir em Paris",
+    "rec_zenith_title": "Zénith Paris – La Villette",
+    "rec_zenith_text": "Veio para um concerto? O Zénith é uma grande sala de espetáculos no Parque da Villette. Pode ir a pé desde o apartamento ou apanhar a linha 5 do metro em Hoche até Porte de Pantin, a uma estação, e seguir a pé pelo parque.",
+    "rec_zenith_link_1": "Programa de concertos",
+    "rec_zenith_link_2": "Como chegar ao Zénith",
+    "rec_villette_title": "Parque da Villette",
+    "rec_villette_text": "O canal de l’Ourcq atravessa este grande parque de Paris, entre relvados, jardins e pavilhões vermelhos. É um bom lugar para um passeio em família ou um piquenique. Se o tempo mudar, a Cité des sciences et de l’industrie fica no parque.",
+    "rec_villette_link_1": "Descobrir o Parque da Villette",
+    "rec_ourcq_title": "Canal de l’Ourcq",
+    "rec_ourcq_text": "Para um primeiro passeio em Pantin, vá até ao canal e siga pela margem em direção a Paris. O percurso leva ao Parque da Villette. Também pode fazer apenas um pequeno troço no dia da chegada.",
+    "rec_ourcq_link_1": "Explorar a zona do canal",
+    "rec_atelier_p1_title": "Atelier P1",
+    "rec_atelier_p1_text": "Uma padaria artesanal especializada em pão biológico de massa mãe. Passe por lá para o pequeno-almoço ou para comprar pão para um piquenique junto ao canal.",
+    "rec_atelier_p1_link_1": "Morada e horários da Atelier P1",
+    "rec_brunello_title": "Brunello",
+    "rec_brunello_text": "Um restaurante italiano à beira do canal, com pizzas e pratos caseiros. É uma opção prática para jantar em Pantin na noite da chegada.",
+    "rec_brunello_link_1": "Ementa e reservas no Brunello",
+    "rec_marais_title": "Le Marais e o Museu Carnavalet",
+    "rec_marais_text": "Comece pelas arcadas da Place des Vosges e siga até ao Museu Carnavalet para conhecer a história de Paris. As coleções permanentes são gratuitas. De Hoche, a linha 5 do metro leva-o até Bréguet-Sabin, sem transbordo.",
+    "rec_marais_link_1": "Preparar a visita ao Museu Carnavalet",
+    "rec_notre_dame_title": "Notre-Dame e Île de la Cité",
+    "rec_notre_dame_text": "A Île de la Cité, no meio do Sena, é um bom ponto de partida para descobrir a Paris histórica. Visite a catedral de Notre-Dame, de entrada gratuita, e depois passeie pelas margens do rio. A poucos passos, pode visitar os grandes vitrais da Sainte-Chapelle, com entrada paga.",
+    "rec_notre_dame_link_1": "Visitar Notre-Dame",
+    "rec_notre_dame_link_2": "Visitar a Sainte-Chapelle",
+    "rec_eiffel_title": "Torre Eiffel, Trocadéro e Bir-Hakeim",
+    "rec_eiffel_text": "Comece no Trocadéro para uma vista de frente para a Torre Eiffel, depois desça até ao Sena e vá até à ponte de Bir-Hakeim. Da ponte, pode ver a torre de outro ângulo, com o rio em primeiro plano. O passeio é gratuito.",
+    "rec_eiffel_link_1": "Descobrir vistas perto da Torre Eiffel"
+  },
+  "es": {
+    "recommendations_link": "Recomendaciones",
+    "recommendations_title": "Mis recomendaciones para tu estancia",
+    "recommendations_nearby": "Cerca del apartamento",
+    "recommendations_paris": "Qué descubrir en París",
+    "rec_zenith_title": "Zénith Paris – La Villette",
+    "rec_zenith_text": "¿Vienes a un concierto? El Zénith es una gran sala de espectáculos dentro del parque de La Villette. Puedes ir a pie desde el apartamento o tomar la línea 5 desde Hoche hasta Porte de Pantin, a una parada, y seguir a pie por el parque.",
+    "rec_zenith_link_1": "Programa de conciertos",
+    "rec_zenith_link_2": "Cómo llegar al Zénith",
+    "rec_villette_title": "Parque de La Villette",
+    "rec_villette_text": "El canal de l’Ourcq atraviesa este gran parque parisino, entre praderas, jardines y pabellones rojos. Es un buen lugar para un paseo en familia o un pícnic. Si cambia el tiempo, la Cité des sciences et de l’industrie está dentro del parque.",
+    "rec_villette_link_1": "Descubrir el parque de La Villette",
+    "rec_ourcq_title": "Canal de l’Ourcq",
+    "rec_ourcq_text": "Para un primer paseo por Pantin, acércate al canal y sigue la orilla en dirección a París. El camino llega hasta el parque de La Villette. También puedes recorrer solo un tramo el día de tu llegada.",
+    "rec_ourcq_link_1": "Explorar el barrio del canal",
+    "rec_atelier_p1_title": "Atelier P1",
+    "rec_atelier_p1_text": "Una panadería artesanal especializada en pan ecológico de masa madre. Pasa por allí para desayunar o comprar pan para un pícnic junto al canal.",
+    "rec_atelier_p1_link_1": "Dirección y horarios de Atelier P1",
+    "rec_brunello_title": "Brunello",
+    "rec_brunello_text": "Un restaurante italiano junto al canal, con pizzas y platos caseros. Es una opción práctica para cenar en Pantin la noche de tu llegada.",
+    "rec_brunello_link_1": "Carta y reservas en Brunello",
+    "rec_marais_title": "Le Marais y el Museo Carnavalet",
+    "rec_marais_text": "Empieza bajo los soportales de la Place des Vosges y sigue hasta el Museo Carnavalet para descubrir la historia de París. Sus colecciones permanentes son gratuitas. Desde Hoche, la línea 5 del metro llega directamente a Bréguet-Sabin.",
+    "rec_marais_link_1": "Preparar la visita al Museo Carnavalet",
+    "rec_notre_dame_title": "Notre-Dame y la Île de la Cité",
+    "rec_notre_dame_text": "La Île de la Cité, en medio del Sena, es un buen punto de partida para descubrir el París histórico. Visita la catedral de Notre-Dame, de entrada gratuita, y después pasea junto al río. Cerca está la Sainte-Chapelle, con grandes vidrieras y entrada de pago.",
+    "rec_notre_dame_link_1": "Visitar Notre-Dame",
+    "rec_notre_dame_link_2": "Visitar la Sainte-Chapelle",
+    "rec_eiffel_title": "Torre Eiffel, Trocadéro y Bir-Hakeim",
+    "rec_eiffel_text": "Empieza en Trocadéro para ver la Torre Eiffel de frente, luego baja hasta el Sena y sigue hasta el puente de Bir-Hakeim. Desde el puente tendrás otra perspectiva de la torre, con el río en primer plano. El paseo es gratuito.",
+    "rec_eiffel_link_1": "Descubrir miradores cerca de la Torre Eiffel"
+  }
+};
 function setLang(lang){
- const d=T[lang]||T.fr;
+ const d={...(T[lang]||T.fr),...(recommendationText[lang]||recommendationText.fr)};
  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
  document.getElementById("paris-by-night-link").href=`https://parisbynightexperience.com/${T[lang] ? lang : "fr"}/`;
  document.documentElement.lang=lang;
