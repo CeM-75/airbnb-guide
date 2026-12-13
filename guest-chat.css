@@ -1,0 +1,117 @@
+.guest-chat-launch[hidden] { display: none; }
+
+.guest-chat-launch {
+  position: fixed;
+  z-index: 51;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  box-shadow: 0 4px 24px #0009;
+}
+
+.guest-chat {
+  position: fixed;
+  inset: auto max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) auto;
+  margin: 0;
+  width: min(25rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(42rem, calc(100dvh - 2rem));
+  padding: 0;
+  border: 1px solid #67604a;
+  border-radius: 20px;
+  color: #f4f1e8;
+  background: #111;
+  box-shadow: 0 12px 48px #0009;
+}
+
+.guest-chat[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+
+.guest-chat::backdrop { background: #0008; }
+.guest-chat :focus-visible { outline: 2px solid #f8cf66; outline-offset: 3px; }
+
+.guest-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .65rem 1rem;
+  border-bottom: 1px solid #48433a;
+}
+
+.guest-chat-header h2 { margin: 0; font-size: 1.18rem; }
+
+.guest-chat-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: #282520;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.guest-chat-log {
+  min-height: min(13rem, 27dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: .85rem 1rem;
+}
+
+.guest-chat-message {
+  width: fit-content;
+  max-width: 95%;
+  margin: 0 0 .65rem;
+  padding: .65rem .8rem;
+  border-radius: 12px;
+  background: #25231e;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.guest-chat-message:last-child { margin-bottom: 0; }
+.guest-chat-message.is-question { margin-left: auto; background: #ead18b; color: #19150b; }
+.guest-chat-message a { display: block; margin-top: .35rem; color: #f8cf66; text-decoration: underline; }
+
+.guest-chat-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  padding: .3rem 1rem .75rem;
+}
+
+.guest-chat-topics button {
+  min-height: 36px;
+  padding: .25rem .65rem;
+  border: 1px solid #756239;
+  border-radius: 99px;
+  background: transparent;
+  color: #f8cf66;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.guest-chat-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem;
+  padding: .75rem 1rem 1rem;
+  border-top: 1px solid #48433a;
+}
+
+.guest-chat-label { grid-column: 1 / -1; font-size: .9rem; }
+.guest-chat-form .btn { padding: .55rem .75rem; min-height: 44px; }
+.guest-chat-form input {
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  border: 1px solid #756b54;
+  border-radius: 10px;
+  background: #22201c;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}

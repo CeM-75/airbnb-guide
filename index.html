@@ -182,6 +182,7 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
   .fade{opacity:1;transform:none}
 }
 </style>
+  <link rel="stylesheet" href="guest-chat.css">
 </head>
 <body>
 
@@ -372,6 +373,21 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
   <div class="wrap foot"><span>Pantin Guest Guide</span><span>Paris • France</span></div>
 </footer>
 
+<button type="button" class="btn gold guest-chat-launch" id="guest-chat-launch" aria-haspopup="dialog" aria-controls="guest-chat" hidden></button>
+<dialog id="guest-chat" class="guest-chat" aria-labelledby="guest-chat-title">
+  <header class="guest-chat-header">
+    <h2 id="guest-chat-title"></h2>
+    <button type="button" id="guest-chat-close" class="guest-chat-close">&#215;</button>
+  </header>
+  <div id="guest-chat-log" class="guest-chat-log" role="log" aria-live="polite"></div>
+  <div id="guest-chat-topics" class="guest-chat-topics"></div>
+  <form id="guest-chat-form" class="guest-chat-form">
+    <label class="guest-chat-label" for="guest-chat-question"></label>
+    <input id="guest-chat-question" type="text" maxlength="280" required autocomplete="off" enterkeyhint="send">
+    <button type="submit" class="btn gold" id="guest-chat-send"></button>
+  </form>
+</dialog>
+
 <script>
 const T={
 fr:{
@@ -413,5 +429,6 @@ document.getElementById("copyWifi").onclick=async()=>{
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll(".fade").forEach(x=>io.observe(x));
 </script>
+<script src="guest-chat.js" defer></script>
 </body>
 </html>
