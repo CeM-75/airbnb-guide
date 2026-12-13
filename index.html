@@ -165,17 +165,43 @@ h3{font-size:27px;font-weight:500}
     linear-gradient(135deg,#101010,#050505);
 }
 .transfer-box{display:flex;justify-content:space-between;align-items:center;gap:30px}
-.transfer-box + .transfer-box{margin-top:36px;padding-top:36px;border-top:1px solid rgba(212,175,55,.2)}
 #paris-by-night,#apartment-tools,#essentials,#recommendations{scroll-margin-top:84px}
-.transfer-actions{display:flex;flex-direction:column;align-items:flex-start;gap:6px;flex-shrink:0;max-width:100%}
-.transfer-instagram{
-  display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:4px 10px 4px 6px;
-  color:#d9cba5;border:1px solid var(--line);border-radius:8px;font-size:.86rem
+.night-feature{
+  border:1px solid rgba(212,175,55,.28);border-radius:var(--radius);
+  background:
+    linear-gradient(90deg,#0b0b0e 0%,rgba(11,11,14,.97) 25%,rgba(11,11,14,.88) 45%,rgba(11,11,14,.1) 72%,transparent),
+    #0b0b0e url("paris-by-night-eiffel.jpg") right center / cover no-repeat;
+  padding:clamp(28px,5vw,58px);
 }
-.transfer-instagram:hover,.transfer-instagram:focus-visible{color:var(--gold2);border-color:var(--gold)}
-.transfer-instagram-icon{
+.night-content{max-width:31rem}
+.night-content h2{color:#fff7e2;font-size:clamp(2rem,4.7vw,3.55rem);text-wrap:balance}
+.night-content p{color:#eee8db;margin:0 0 14px}
+.night-actions,.night-links{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center}
+.night-actions{margin-top:22px}
+.night-instagram{gap:9px}
+.night-instagram-icon{
   flex:none;padding:3px;border-radius:6px;color:#fff;
   background:radial-gradient(circle at 25% 105%,#ffd677 0%,#f77737 29%,#e1306c 56%,#9b36b7 79%,#5b51d8 100%)
+}
+.night-actions + p{margin:18px 0 0}
+.night-links{margin-top:5px}
+.night-link{
+  display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;
+  background:transparent;color:var(--gold2);cursor:pointer;font-size:.875rem;
+  text-decoration:underline;text-underline-offset:.2em
+}
+.night-link[hidden]{display:none}
+.night-link:hover{color:#fff}
+.night-feature :focus-visible{outline:2px solid #fff;outline-offset:4px}
+.night-status:not(:empty){margin:6px 0 0;font-size:.875rem}
+@media(max-width:850px){
+  .night-feature{
+    background-image:linear-gradient(180deg,transparent clamp(65px,20vw,165px),#0b0b0e clamp(160px,52vw,445px)),url("paris-by-night-eiffel.jpg");
+    background-position:top center;background-size:100% 100%,100% auto;
+    background-repeat:no-repeat;
+    padding:clamp(150px,43vw,345px) clamp(20px,5vw,42px) 25px
+  }
+  .night-content{max-width:34rem}
 }
 .checks{display:grid;gap:10px}
 .check{
@@ -243,6 +269,7 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
     <div class="actions">
       <a class="btn gold" href="#essentials" data-i18n="open_guide">Accéder au guide</a>
       <a class="btn ghost" href="#recommendations" data-i18n="recommendations_link">Recommandations</a>
+      <a class="btn ghost" href="#paris-by-night">Paris by Night Experience</a>
     </div>
   </div>
 </section>
@@ -261,6 +288,29 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
       <a class="tile fade" href="#transfer"><span class="ico">✦</span><strong>Transfert</strong><small>Aéroport & gare</small></a>
       <a class="tile fade" href="#help"><span class="ico">☎</span><strong>Contact</strong><small>Besoin d’aide ?</small></a>
     </div>
+  </div>
+</section>
+<section id="paris-by-night" class="wrap night-feature" aria-labelledby="paris-by-night-title">
+  <div class="night-content">
+    <h2 id="paris-by-night-title">Paris by Night Experience</h2>
+    <p data-i18n="night_text">Découvrez Paris de nuit lors d’une visite privée avec chauffeur, à bord d’une Mercedes EQE 100 % électrique. Trois circuits sont proposés au départ de Paris.</p>
+    <p data-i18n="night_follow_text">Abonnez-vous à mon compte Instagram pour découvrir Paris à la nuit tombée. Votre abonnement m’aide à faire connaître mon activité. Merci pour votre soutien !</p>
+    <div class="night-actions">
+      <a class="btn gold night-instagram" id="paris-by-night-instagram" href="https://www.instagram.com/parisbynightexperience/">
+        <svg class="night-instagram-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <circle cx="12" cy="12" r="4"/>
+          <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+        <span data-i18n="night_follow">Suivre sur Instagram</span>
+      </a>
+    </div>
+    <p data-i18n="night_share_text">Partagez le profil avec vos amis qui préparent un séjour à Paris. Une visite de nuit, c’est aussi une idée de cadeau pour un anniversaire ou une surprise à deux.</p>
+    <div class="night-links">
+      <button class="night-link" type="button" id="night-share" hidden><span data-i18n="night_share">Partager le profil</span></button>
+      <a class="night-link" id="paris-by-night-link" href="https://parisbynightexperience.com/fr/" data-i18n="night_btn">Découvrir les circuits</a>
+    </div>
+    <p class="night-status" id="night-share-status" role="status"></p>
   </div>
 </section>
 <section id="wifi" class="section dark">
@@ -430,23 +480,6 @@ footer{padding:30px 0;border-top:1px solid rgba(255,255,255,.06);color:#73706a;f
       <p style="color:#c5c1b7" data-i18n="transfer_text">Un transfert privé depuis ou vers les aéroports et principales gares parisiennes peut être organisé sur réservation et sous réserve de disponibilité, à bord d'une berline premium 100 % électrique.</p>
     </div>
     <a class="btn gold" href="#help" data-i18n="transfer_btn">Demander un transfert</a>
-  </div>
-  <div class="wrap transfer-box fade" id="paris-by-night">
-    <div style="max-width:700px">
-      <h2>Paris by Night Experience</h2>
-      <p style="color:#c5c1b7" data-i18n="night_text">Découvrez Paris de nuit lors d’une visite privée avec chauffeur, à bord d’une Mercedes EQE 100 % électrique. Trois circuits sont proposés au départ de Paris.</p>
-    </div>
-    <div class="transfer-actions">
-      <a class="btn gold" id="paris-by-night-link" href="https://parisbynightexperience.com/fr/" data-i18n="night_btn">Découvrir les circuits</a>
-      <a class="transfer-instagram" href="https://www.instagram.com/parisbynightexperience/">
-        <svg class="transfer-instagram-icon" aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="18" height="18" rx="5"/>
-          <circle cx="12" cy="12" r="4"/>
-          <circle cx="17.5" cy="6.8" r="1.2" fill="currentColor" stroke="none"/>
-        </svg>
-        <span>Paris by Night Experience</span>
-      </a>
-    </div>
   </div>
 </section><section id="checkout" class="section dark">
   <div class="wrap">
@@ -646,8 +679,45 @@ const recommendationText = {
     "rec_eiffel_link_1": "Descubrir miradores cerca de la Torre Eiffel"
   }
 };
+const nightText = {
+  "fr": {
+    "night_follow_text": "Abonnez-vous à mon compte Instagram pour découvrir Paris à la nuit tombée. Votre abonnement m’aide à faire connaître mon activité. Merci pour votre soutien !",
+    "night_share_text": "Partagez le profil avec vos amis qui préparent un séjour à Paris. Une visite de nuit, c’est aussi une idée de cadeau pour un anniversaire ou une surprise à deux.",
+    "night_follow": "Suivre sur Instagram",
+    "night_share": "Partager le profil",
+    "copied": "Lien Instagram copié.",
+    "copy_failed": "Ouvrez le profil Instagram pour copier son lien."
+  },
+  "en": {
+    "night_follow_text": "Follow me on Instagram to see Paris after dark. Every follow helps more people discover Paris by Night Experience. Thank you for your support!",
+    "night_share_text": "Share the profile with friends planning a trip to Paris. A night tour also makes a lovely birthday gift or a surprise for someone special.",
+    "night_follow": "Follow on Instagram",
+    "night_share": "Share the profile",
+    "copied": "Instagram link copied.",
+    "copy_failed": "Open the Instagram profile to copy its link."
+  },
+  "pt": {
+    "night_follow_text": "Siga-me no Instagram para descobrir Paris depois de escurecer. Ao seguir a página, ajuda-me a dar a conhecer a Paris by Night Experience. Obrigado pelo apoio!",
+    "night_share_text": "Partilhe o perfil com amigos que estejam a planear uma viagem a Paris. Um passeio noturno também é uma boa ideia para um presente de aniversário ou uma surpresa a dois.",
+    "night_follow": "Seguir no Instagram",
+    "night_share": "Partilhar o perfil",
+    "copied": "Ligação do Instagram copiada.",
+    "copy_failed": "Abra o perfil no Instagram para copiar a ligação."
+  },
+  "es": {
+    "night_follow_text": "Sígueme en Instagram para descubrir París al caer la noche. Al seguirme, me ayudas a dar a conocer Paris by Night Experience. ¡Gracias por tu apoyo!",
+    "night_share_text": "Comparte el perfil con tus amigos que estén planeando un viaje a París. Un recorrido nocturno también es una buena idea para un regalo de cumpleaños o una sorpresa en pareja.",
+    "night_follow": "Seguir en Instagram",
+    "night_share": "Compartir el perfil",
+    "copied": "Enlace de Instagram copiado.",
+    "copy_failed": "Abre el perfil de Instagram para copiar el enlace."
+  }
+};
+const nightShareStatus = document.getElementById("night-share-status");
+
 function setLang(lang){
- const d={...(T[lang]||T.fr),...(recommendationText[lang]||recommendationText.fr)};
+ const d={...(T[lang]||T.fr),...(recommendationText[lang]||recommendationText.fr),...(nightText[lang]||nightText.fr)};
+ nightShareStatus.textContent="";
  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(d[k])el.textContent=d[k]});
  document.getElementById("paris-by-night-link").href=`https://parisbynightexperience.com/${T[lang] ? lang : "fr"}/`;
  document.documentElement.lang=lang;
@@ -656,6 +726,30 @@ function setLang(lang){
 }
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(localStorage.getItem("guideLang")||"fr");
+
+const nightShareButton = document.getElementById("night-share");
+nightShareButton.hidden = !navigator.share && !navigator.clipboard?.writeText;
+nightShareButton.onclick = async () => {
+ const shareData = {
+  title: "Paris by Night Experience",
+  url: document.getElementById("paris-by-night-instagram").href
+ };
+ nightShareStatus.textContent = "";
+ if (navigator.share) {
+  try {
+   await navigator.share(shareData);
+   return;
+  } catch (error) {
+   if (error.name === "AbortError") return;
+  }
+ }
+ try {
+  await navigator.clipboard.writeText(shareData.url);
+  nightShareStatus.textContent = (nightText[document.documentElement.lang] || nightText.fr).copied;
+ } catch {
+  nightShareStatus.textContent = (nightText[document.documentElement.lang] || nightText.fr).copy_failed;
+ }
+};
 
 document.getElementById("copyWifi").onclick=async()=>{
  try{await navigator.clipboard.writeText("welcomepantin");
